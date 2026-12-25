@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kota: a forecast for any point you tap</title>
+<meta name="description" content="Tap any point on a 3D map and get its forecast at its real height, from up to ten weather models. Free, no account, no ads.">
+<meta name="theme-color" content="#eef1f0">
+<link rel="icon" href="icon.svg">
+<link rel="alternate" hreflang="mk" href="mk/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41C16 41 1.5 25.5 1.5 15.5a14.5 14.5 0 0 1 29 0C30.5 25.5 16 41 16 41Z"/><circle cx="16" cy="15.5" r="5.5"/></svg>Kota</a><nav><a href="#phone">On your phone</a><a href="mk/" lang="mk">Македонски</a></nav></header>
+<main>
+<section class="hero">
+<div class="lead"><h1>A forecast for any point you tap, at its real height</h1><p>A village, a slope or a bare peak, not just the nearest town. Kota combines up to ten weather models into one value and shows you how many of them agree.</p><div class="go"><a class="button" href="https://kota-weather.github.io/app/">Open Kota</a><a href="#phone">Put it on your phone</a></div></div>
+<div class="scene"><picture><source media="(max-width: 700px)" srcset="img/hero-phone.webp" width="1092" height="1400"><img src="img/hero.webp" width="2400" height="1350" alt="Kota’s 3D map of the Šar Mountains, with Titov Vrv above the valley of Tetovo"></picture>
+<div class="mark peak" style="--x:45.2%;--y:30.6%;--px:40.3%;--py:34.8"><svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41C16 41 1.5 25.5 1.5 15.5a14.5 14.5 0 0 1 29 0C30.5 25.5 16 41 16 41Z"/><circle cx="16" cy="15.5" r="5.5"/></svg><p><b>−9°</b>Titov Vrv, 2747 m</p></div>
+<div class="mark town" style="--x:54.1%;--y:50.3%;--px:59%;--py:53.3"><p><b>6°</b>Tetovo, 471 m</p></div></div>
+<p class="when">Forecast for 26 December 2026, 12:00. The two are 14 km apart.</p>
+</section>
+<section class="models"><div><h2>Ten models, one number, and how far apart they are</h2><p>Each row is what one model says for Titov Vrv at noon on 26 December. Kota shows the middle value, the median, and counts the models within 1.5° of it.</p><p>Here 8 of 10 agree. The fewer agree, the less you should count on the number.</p></div>
+<ul class="chart"><li class="off"><span>ECMWF AI</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:87.3%"></i></span><span>−7.2°</span></li>
+<li><span>GEM</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:67.3%"></i></span><span>−8.3°</span></li>
+<li><span>ICON</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:61.8%"></i></span><span>−8.6°</span></li>
+<li><span>Météo-France</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:58.2%"></i></span><span>−8.8°</span></li>
+<li><span>UK Met Office</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:56.4%"></i></span><span>−8.9°</span></li>
+<li><span>GFS</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:43.6%"></i></span><span>−9.6°</span></li>
+<li><span>ECMWF</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:38.2%"></i></span><span>−9.9°</span></li>
+<li><span>CMA</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:32.7%"></i></span><span>−10.2°</span></li>
+<li><span>GFS AI</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:23.6%"></i></span><span>−10.7°</span></li>
+<li class="off"><span>JMA</span><span class="track"><i class="band" style="left:22.7%;right:calc(100% - 77.3%)"></i><i class="mid" style="left:50.0%"></i><i class="dot" style="left:10.9%"></i></span><span>−11.4°</span></li><li class="total"><span></span><span class="track"><strong style="left:50.0%">−9°</strong></span><span></span></li></ul></section>
+<section class="screens"><h2>What you see when you use it</h2><p>Kota opens on North Macedonia and works for the rest of the world too.</p><div class="shots" tabindex="0" role="group" aria-label="What you see when you use it"><figure><img src="img/now-en.webp" width="780" height="1688" loading="lazy" alt="Kota with a pin on Titov Vrv, showing minus 12 degrees and snow"><figcaption>Tap a peak, and the forecast is for 2747 m, not for the valley below</figcaption></figure>
+<figure><img src="img/days-en.webp" width="780" height="1688" loading="lazy" alt="The seven-day forecast for Titov Vrv"><figcaption>Seven days, with the lowest and highest temperature of each</figcaption></figure>
+<figure><img src="img/layer-en.webp" width="780" height="1688" loading="lazy" alt="A temperature map of North Macedonia"><figcaption>The weather over the whole country, hour by hour</figcaption></figure></div></section>
+<section class="phone" id="phone"><div><h2>On your phone, without an app store</h2><p>It opens from your home screen like any other app. Without a connection, places you saved or opened recently still show their last forecast.</p></div><div class="steps"><div><h3>iPhone</h3><ol><li>Open Kota in Safari</li><li>Tap Share</li><li>Choose “Add to Home Screen”</li></ol></div><div><h3>Android</h3><ol><li>Open Kota in Chrome</li><li>Open the menu with three dots</li><li>Choose “Install app” or “Add to Home screen”</li></ol></div></div></section>
+</main>
+<footer><div><p>Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.</p><p>This page uses no cookies.</p></div><div><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; values here are the median of ten models. Map: <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Terrain: produced using Copernicus data and information funded by the European Union, EU-DEM layers.</p><ul><li><a href="https://tally.so/r/Eq0e62">Report a problem</a></li><li><a href="https://github.com/kota-weather/app">Source code</a></li><li><a href="https://kota-weather.github.io/app/licences.txt">All licences</a></li></ul></div></footer>
+</body>
+</html>
