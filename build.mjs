@@ -31,8 +31,9 @@ const TEXT = {
     lh: 'On most days, learning brought Kota closer', lp: 'Every day Kota looks at which models came closest to the weather stations in the past month, and leans towards them. We start in the Balkans; the goal is the whole world.',
     tally: ['days closer', 'days not closer'], key: ['A step closer to the measured temperature', 'A step back'], zones: ['Test on past days', 'In the app'], bars: 'One bar for each day of the test: {g} of {n} days came closer to the measured temperature. Use the arrow keys to read the days.',
     day: '{d}: off by {p}° without learning, {l}° with it.', diff: ['{g}° closer.', '{g}° further off.', 'No difference.'], tip: 'One bar is one day. Point at it or tap it to read it.',
-    test: 'Temperature a day ahead at about 70 weather stations, each judged only by what the others had taught. On average the miss fell from {p}° to {l}°. In the app the learning started on 26 December 2026; those days will be added once they are measured.',
-    months: ['October', 'November', 'December'],
+    test: 'Temperature a day ahead at about 70 weather stations, each judged only by what the others had taught. On average the miss fell from {p}° to {l}°.', soon: 'In the app the learning started on 26 December 2026; those days appear here once they are measured.',
+    live: 'In the app, learning has brought Kota closer on {g} of {n} days since it started on 26 December 2026.',
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     ph: 'On your phone, without an app store', pp: 'It opens from your home screen like any other app. Without a connection, places you saved or opened recently still show their last forecast.',
     ios: ['Open Kota in Safari', 'Tap Share', 'Choose “Add to Home Screen”'], and: ['Open Kota in Chrome', 'Open the menu with three dots', 'Choose “Install app” or “Add to Home screen”'],
     f1: 'Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.', privacy: 'Privacy', f2: 'Visits to this page are counted by GoatCounter: the country, the kind of browser and device, and the site you came from. It uses no cookies and does not store your IP address. Browsers that ask not to be tracked are not counted. GitHub hosts the page and, like any host, sees your IP address.', f3: 'What the app itself sends is explained in the app, under Settings, Privacy and licences. “Report a problem” opens a form run by Tally, another company, which receives what you write there and your IP address.',
@@ -57,8 +58,9 @@ const TEXT = {
     lh: 'Во повеќето денови, учењето ја приближи Kota до измереното', lp: 'Секој ден Kota проверува кои модели биле најблиску до метеоролошките станици во изминатиот месец и се приближува кон нив. Почнуваме од Балканот, а целта е целиот свет.',
     tally: ['дена поблиску', 'дена без подобрување'], key: ['Чекор поблиску до измерената температура', 'Чекор назад'], zones: ['Проба на минати денови', 'Во апликацијата'], bars: 'По еден столб за секој ден од пробата: во {g} од {n} дена прогнозата е поблиску до измерената температура. Со стрелките на тастатурата се читаат деновите.',
     day: '{d}: отстапување {p}° без учење, {l}° со учење.', diff: ['{g}° поблиску.', '{g}° подалеку.', 'Без разлика.'], tip: 'Еден столб е еден ден. Допрете го или покажете на него за да го прочитате.',
-    test: 'Температура за еден ден однапред на околу 70 метеоролошки станици, секоја оценета само според она што го научиле другите. Просечното отстапување се намали од {p}° на {l}°. Во апликацијата учењето почна на 26 декември 2026; тие денови ќе се додадат кога ќе бидат измерени.',
-    months: ['октомври', 'ноември', 'декември'],
+    test: 'Температура за еден ден однапред на околу 70 метеоролошки станици, секоја оценета само според она што го научиле другите. Просечното отстапување се намали од {p}° на {l}°.', soon: 'Во апликацијата учењето почна на 26 декември 2026; тие денови се појавуваат овде откако ќе бидат измерени.',
+    live: 'Во апликацијата, учењето ја приближи Kota во {g} од {n} дена откако почна на 26 декември 2026.',
+    months: ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември'],
     ph: 'На телефон, без продавница за апликации', pp: 'Се отвора од почетниот екран како секоја друга апликација. Без интернет, зачуваните и неодамна отворените места сè уште ја прикажуваат последната прогноза.',
     ios: ['Отворете ја Kota во Safari', 'Допрете „Share“', 'Изберете „Add to Home Screen“'], and: ['Отворете ја Kota во Chrome', 'Отворете го менито со три точки', 'Изберете „Инсталирај апликација“ или „Додај на почетен екран“'],
     f1: 'Kota е бесплатна, без сметка и без реклами. Помага при планирање и не е официјално предупредување. Пред да одите на планина, проверете ги и официјалните предупредувања.', privacy: 'Приватност', f2: 'Посетите на оваа страница ги брои GoatCounter: земјата, видот на прелистувачот и уредот, и страницата од која доаѓате. Не користи колачиња и не ја чува вашата IP-адреса. Прелистувачите што бараат да не бидат следени не се бројат. Страницата е на GitHub, кој како секој сервер ја гледа вашата IP-адреса.', f3: 'Што испраќа самата апликација е објаснето во неа, во Поставки, Приватност и лиценци. „Пријави проблем“ отвора образец на Tally, друга компанија, која го добива тоа што ќе го напишете и вашата IP-адреса.',
@@ -73,23 +75,24 @@ const dec = (n, lang) => n.toFixed(1).replace('.', lang === 'mk' ? ',' : '.');
 const num = (n, lang) => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'mk' ? '.' : ',');
 const dec2 = (n, lang) => n.toFixed(2).replace('.', lang === 'mk' ? ',' : '.');
 const fill = (text, values) => text.replace(/\{(\w)\}/g, (_, k) => values[k]);
-// One bar a day on a true calendar, so days without readings stay empty; then a gap, and room for the first days in the app.
+// One bar a day on a true calendar, so days without readings stay empty; then a gap, and room for the days in the app,
+// which page.js fetches. The style sheet places each bar from its day (--n) and its gain (--g).
 function learning(t, lang) {
   const at = (d) => Date.parse(d) / 864e5, first = at(LEARNING[0][0]), test = at(LEARNING.at(-1)[0]) - first + 1, live = 7, all = test + 3 + live;
   const gains = LEARNING.map(([, p, l]) => p - l), top = Math.max(...gains), span = top - Math.min(...gains), good = gains.filter((g) => g > 0).length;
-  const pc = (x) => `${+(x * 100).toFixed(2)}%`, name = (d) => `${+d.slice(8)} ${t.months[d.slice(5, 7) - 10]}`;
+  const name = (d) => `${+d.slice(8)} ${t.months[d.slice(5, 7) - 1]}`;
   const bars = LEARNING.map(([d, p, l], i) => {
     // The difference of the two shown figures, so that the sentence adds up.
     const g = gains[i], shown = (Math.round(p * 100) - Math.round(l * 100)) / 100;
     const text = `${fill(t.day, { d: name(d), p: dec2(p, lang), l: dec2(l, lang) })} ${fill(t.diff[shown > 0 ? 0 : shown < 0 ? 1 : 2], { g: dec2(Math.abs(shown), lang) })}`;
-    return `<i${g > 0 ? '' : ' class="back"'} style="left:${pc((at(d) - first) / all)};top:${pc((top - Math.max(g, 0)) / span)};height:${pc(Math.abs(g) / span)}" data-t="${text}"></i>`;
+    return `<i${g > 0 ? '' : ' class="back"'} style="--n:${at(d) - first};--g:${+g.toFixed(3)}" data-t="${text}"></i>`;
   }).join('');
-  const day = (d) => `<span style="left:${pc((at(d) - first) / all)}">${name(d)}</span>`;
+  const day = (d) => `<span style="--n:${at(d) - first}">${name(d)}</span>`;
   return `<section class="learn"><div class="say"><h2>${t.lh}</h2><p>${t.lp}</p></div>
 <div class="tally"><p><b>${good}</b>${t.tally[0]}</p><p><b>${LEARNING.length - good}</b>${t.tally[1]}</p></div>
-<div class="bars" tabindex="0" role="img" aria-label="${fill(t.bars, { g: good, n: LEARNING.length })}" style="--day:${pc(1 / all)}"><u style="top:${pc(top / span)};width:${pc(test / all)}"></u><u class="live" style="top:${pc(top / span)};width:${pc(live / all)}"></u>${bars}</div>
-<div class="when" aria-hidden="true">${day('2026-10-24')}${day('2026-11-15')}${day('2026-12-07')}<span>${name('2026-12-26')}</span><b>${t.zones[0]}</b><b>${t.zones[1]}</b></div>
-<p class="key"><span>${t.key[0]}</span><span>${t.key[1]}</span></p><p class="read" aria-live="polite">${t.tip}</p><p class="small">${fill(t.test, { p: dec2(TRIAL.plain, lang), l: dec2(TRIAL.learned, lang) })}</p></section>`;
+<div class="bars" tabindex="0" role="img" aria-label="${fill(t.bars, { g: good, n: LEARNING.length })}" style="--all:${all};--test:${test};--live:${live};--top:${+top.toFixed(3)};--span:${+span.toFixed(3)}" data-words='${JSON.stringify({ day: t.day, diff: t.diff, live: t.live, months: t.months })}'><u></u><u class="live"></u>${bars}</div>
+<div class="when" aria-hidden="true" style="--all:${all}">${day('2026-10-24')}${day('2026-11-15')}${day('2026-12-07')}<span>${name('2026-12-26')}</span><b>${t.zones[0]}</b><b>${t.zones[1]}</b></div>
+<p class="key"><span>${t.key[0]}</span><span>${t.key[1]}</span></p><p class="read" aria-live="polite">${t.tip}</p><p class="small">${fill(t.test, { p: dec2(TRIAL.plain, lang), l: dec2(TRIAL.learned, lang) })} <span class="live-days">${t.soon}</span></p></section>`;
 }
 function page(lang) {
   const t = TEXT[lang], up = lang === 'en' ? '' : '../', here = HOME + (lang === 'en' ? '' : `${lang}/`);
@@ -100,7 +103,7 @@ function page(lang) {
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; manifest-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com https://raw.githubusercontent.com/kota-weather/app/scores/live.json; manifest-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t.title}</title>
 <meta name="description" content="${t.about}">
