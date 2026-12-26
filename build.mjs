@@ -4,8 +4,10 @@ const APP = 'https://kota-weather.github.io/app/';
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 // Ground from Zermatt over Schwarzsee and the Hörnli hut to the summit, and Open-Meteo's ten models along it, read 2026-12-26 01:03 for 12:00 that day.
 const CLIMB = JSON.parse(read('climb.json'));
-// Which place the film shows when: [from, to, name, name in Macedonian, summit x %, summit y %]. Written by source/film/join.py.
-const FILM = JSON.parse(read('film.json'));
+// The film's scenes and the glass card over each one. source/film/join.py cuts the clips in this order.
+const SCENES = JSON.parse(read('scenes.json'));
+const STEP = 2.5;
+const FILM = SCENES.list;
 // Counted from the app's own daily comparison (branch "scores"), up to 21 December 2026.
 const CHECKS = { days: 87, stations: 8, checks: 81037, miss: 1.71 };
 const PIN = '<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41C16 41 1.5 25.5 1.5 15.5a14.5 14.5 0 0 1 29 0C30.5 25.5 16 41 16 41Z"/><circle cx="16" cy="15.5" r="5.5"/></svg>';
@@ -13,8 +15,8 @@ const LANGS = [['en', 'English', ''], ['mk', 'Македонски', 'mk/']];
 const TEXT = {
   en: {
     title: 'Kota: weather for any place on Earth', about: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on. Free, no account, no ads.',
-    langs: 'Languages', h1: 'Go where the forecast doesn’t', lead: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on.',
-    open: 'Open Kota', get: 'Put it on your phone', pause: 'Pause the film', play: 'Play the film', film: 'Mountains, a rainforest, a desert, a forest, a village and the sea',
+    langs: 'Languages', h1: 'No blind ground', lead: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on.',
+    open: 'Open Kota', get: 'Put it on your phone', pause: 'Pause the film', play: 'Play the film', film: 'Twelve places with their weather: a rainforest, a desert, a city, a climber, a ridge, a storm, a ski slope, a trail, the sea, a village, a summit above the clouds and a foggy forest',
     ch: 'Same hour, 16 degrees apart', cp: 'Zermatt sits below the Matterhorn. At noon on 26 December it is 8° in the village and −8° at the top. Kota reads the height of the exact spot you tap, so you get the weather where you are going, not where the nearest town is.',
     slide: 'Move along the climb', stop: '{h} m', gust: 'gusts {g} km/h', agree: '{a} of {n} models agree', from: 'Zermatt', to: 'Matterhorn', hut: 'Hörnli hut',
     eh: 'Everything you check before you go, in one place', groups: [
@@ -30,12 +32,12 @@ const TEXT = {
     ios: ['Open Kota in Safari', 'Tap Share', 'Choose “Add to Home Screen”'], and: ['Open Kota in Chrome', 'Open the menu with three dots', 'Choose “Install app” or “Add to Home screen”'],
     f1: 'Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.', f2: 'This page uses no cookies.',
     report: 'Report a problem', code: 'Source code', credits: 'All licences',
-    data: 'Weather data by {om}, {cc}; values here are the median of ten models. Station measurements: NOAA GHCNh. The mountains in the film are drawn from measured heights: © swisstopo (Matterhorn), {cop}{arc}. Other scenes: {px}.',
+    data: 'Weather data by {om}, {cc}; values here are the median of ten models. Station measurements: NOAA GHCNh. The film is real footage from {px} and {mix}; the readings on it are examples.',
   },
   mk: {
     title: 'Kota: времето за секое место на Земјата', about: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели. Бесплатно, без сметка и без реклами.',
-    langs: 'Јазици', h1: 'Одете каде што прогнозата не стигнува', lead: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели.',
-    open: 'Отвори ја Kota', get: 'Стави ја на телефон', pause: 'Паузирај го филмот', play: 'Пушти го филмот', film: 'Планини, дождовна шума, пустина, шума, село и море',
+    langs: 'Јазици', h1: 'Без слепи точки', lead: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели.',
+    open: 'Отвори ја Kota', get: 'Стави ја на телефон', pause: 'Паузирај го филмот', play: 'Пушти го филмот', film: 'Дванаесет места со своето време: дождовна шума, пустина, град, качувач, гребен, невреме, скијачка патека, шумска патека, море, село, врв над облаците и шума во магла',
     ch: 'Ист час, 16 степени разлика', cp: 'Цермат е во подножјето на Матерхорн. На 26 декември напладне во селото е 8°, а на врвот −8°. Kota ја зема височината токму на точката што ќе ја допрете, па го гледате времето таму каде што одите, а не во најблискиот град.',
     slide: 'Движете се по искачувањето', stop: '{h} м', gust: 'удари {g} км/ч', agree: 'се согласуваат {a} од {n} модели', from: 'Цермат', to: 'Матерхорн', hut: 'Хернли',
     eh: 'Сè што проверувате пред да тргнете, на едно место', groups: [
@@ -51,11 +53,11 @@ const TEXT = {
     ios: ['Отворете ја Kota во Safari', 'Допрете „Share“', 'Изберете „Add to Home Screen“'], and: ['Отворете ја Kota во Chrome', 'Отворете го менито со три точки', 'Изберете „Инсталирај апликација“ или „Додај на почетен екран“'],
     f1: 'Kota е бесплатна, без сметка и без реклами. Помага при планирање и не е официјално предупредување. Пред да одите на планина, проверете ги и официјалните предупредувања.', f2: 'Оваа страница не користи колачиња.',
     report: 'Пријави проблем', code: 'Изворен код', credits: 'Сите лиценци',
-    data: 'Податоци за времето: {om}, {cc}; вредностите тука се медијана од десет модели. Мерења од станици: NOAA GHCNh. Планините во филмот се нацртани од измерени височини: © swisstopo (Матерхорн), {cop}{arc}. Други сцени: {px}.',
+    data: 'Податоци за времето: {om}, {cc}; вредностите тука се медијана од десет модели. Мерења од станици: NOAA GHCNh. Филмот е од вистински снимки, {px} и {mix}; вредностите на него се примери.',
   },
 };
 const link = (url, text) => `<a href="${url}">${text}</a>`;
-const LINKS = { om: link('https://open-meteo.com/', 'Open-Meteo.com'), cc: link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), px: link('https://www.pexels.com/', 'Pexels'), cop: 'Copernicus DEM (© DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA)', arc: FILM.some((s) => s[2] === 'Denali') ? ', ArcticDEM (Polar Geospatial Center)' : '' };
+const LINKS = { om: link('https://open-meteo.com/', 'Open-Meteo.com'), cc: link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), px: link('https://www.pexels.com/', 'Pexels'), mix: link('https://mixkit.co/', 'Mixkit') };
 const list = (items) => `<ol>${items.map((i) => `<li>${i}</li>`).join('')}</ol>`;
 const num = (n, lang) => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'mk' ? '.' : ',');
 const deg = (v) => `${Math.round(v)}°`.replace('-', '−');
@@ -75,7 +77,7 @@ function page(lang) {
   const stops = CLIMB.stops.map(([k, m, v, a, n, g]) => ({ x: (px(k) / W) * 100, y: (py(m) / H) * 100, t: cut(`${v.toFixed(1)}°`.replace('-', '−')), h: t.stop.replace('{h}', m), g: t.gust.replace('{g}', g), a: t.agree.replace('{a}', a).replace('{n}', n) }));
   const menu = `<details class="langs"><summary>${t.langs}</summary><ul>${LANGS.map(([l, name, dir]) => `<li><a href="${up}${dir || './'}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
   const shot = (name, i) => `<img src="${up}img/${name}-${lang}.webp" width="1170" height="2532" loading="lazy" alt="${t.alt[i]}">`;
-  const data = JSON.stringify({ film: FILM.map((s) => [s[0], s[1], lang === 'mk' ? s[3] : s[2], s[4], s[5]]), stops, pause: t.pause, play: t.play }).replace(/</g, '\\u003c');
+  const data = JSON.stringify({ step: STEP, film: FILM.map((s) => ({ place: s.place[lang], icon: s.icon, big: s.big[lang], small: s.small[lang], count: s.count, path: s.path, low: s.low, x: s.x })), icons: SCENES.icons, stops, pause: t.pause, play: t.play }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -94,7 +96,8 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${up}${
 <main>
 <section class="hero">
 <video muted loop playsinline preload="none" poster="${up}film/poster.webp" aria-label="${t.film}" data-wide="${up}film/wide.mp4" data-tall="${up}film/tall.mp4" data-poster="${up}film/poster-tall.webp"></video>
-<div class="spot" aria-hidden="true">${PIN}<span></span></div>
+<svg class="trace" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="halo" pathLength="1"/><path class="line" pathLength="1"/><circle r="11"/></svg>
+<div class="card" aria-hidden="true"><svg viewBox="0 0 24 24"></svg><p><span class="place"></span><b></b><span class="small"></span></p></div>
 <div class="lead"><h1>${t.h1}</h1><p>${t.lead}</p><div class="go"><a class="glass" href="${APP}"><span>${t.open}</span></a><a href="#phone">${t.get}</a></div></div>
 <button class="hold" type="button" aria-label="${t.pause}"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/><path class="p2" d="M4.5 2.2 13 8l-8.5 5.8z"/></svg></button>
 </section>

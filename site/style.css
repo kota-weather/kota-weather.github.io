@@ -23,7 +23,7 @@ section, footer { padding-inline: var(--edge); }
 header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 88px; padding-inline: max(24px, calc((100vw - 1440px) / 2 + 40px)); color: #fff; }
 .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1.375rem; font-weight: 600; text-decoration: none; }
 .brand svg { width: 18px; height: 24px; fill: var(--orange); }
-.brand circle, .spot circle { fill: #fff; }
+.brand circle { fill: #fff; }
 .langs { position: relative; }
 .langs summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
 .langs summary::-webkit-details-marker { display: none; }
@@ -41,7 +41,7 @@ header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-i
 .lead p { max-width: 31em; margin-top: 20px; font-size: 1.1875rem; line-height: 1.5; color: #e9eeef; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 .go a:not(.glass) { display: inline-flex; align-items: center; min-height: 44px; }
-/* The one piece of glass on the page: a bright rim, a soft inner shade, and the film blurred through it. */
+/* Glass, used for this button and the film's weather card only: a bright rim, a soft inner shade, and the film blurred through it. */
 .glass { position: relative; display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 28px; color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; background: linear-gradient(#ffffff38, #ffffff1c); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 1px #ffffffb0, inset 0 -1px 1px #ffffff40, inset 0 0 0 1px #ffffff2e, inset 0 -10px 18px -10px #ffffff40, 0 8px 28px #0000004d; transition: background-color .2s var(--ease), transform .12s var(--ease); }
 .glass span { text-shadow: 0 1px 3px #0006; }
 .glass:hover { background-color: #ffffff24; }
@@ -50,12 +50,17 @@ header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-i
 .hold:hover { background: #0b1115b3; }
 .hold svg { width: 16px; height: 16px; fill: currentColor; vertical-align: middle; }
 .hold .p2, .hold.off .p1 { display: none; } .hold.off .p2 { display: inline; }
-.spot { position: absolute; z-index: 1; left: 0; top: 0; opacity: 0; transition: opacity .3s var(--ease); filter: drop-shadow(0 1px 6px #0007); }
-.spot.on { opacity: 1; }
-.spot svg { position: absolute; left: -11px; top: -29px; width: 22px; height: 29px; fill: var(--orange); }
-.spot span { position: absolute; left: 20px; top: -30px; white-space: nowrap; font-size: 1.125rem; font-weight: 500; }
-/* A place without a summit carries only its name. */
-.spot.bare svg { display: none; } .spot.bare { left: 50%; top: 40%; } .spot.bare span { left: 0; translate: -50%; }
+/* The weather over each place in the film: the same glass as the button. */
+.card { position: absolute; z-index: 1; right: max(40px, calc((100vw - 1440px) / 2 + 40px)); top: 22%; display: flex; align-items: center; gap: 16px; min-width: 300px; padding: 20px 28px 20px 20px; border-radius: 24px; background: linear-gradient(#0f161b99, #0f161b8c); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -1px 1px #ffffff2e, inset 0 0 0 1px #ffffff1f, 0 12px 32px #0000003d; opacity: 0; translate: 0 8px; transition: opacity .25s var(--ease), translate .25s var(--ease); }
+.card.on { opacity: 1; translate: 0; }
+.card svg { flex: none; width: 48px; height: 48px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.card p { display: grid; line-height: 1.35; white-space: nowrap; }
+.card b { font-size: 1.625rem; font-weight: 500; line-height: 1.25; }
+.card .place, .card .small { font-size: 1rem; color: #e9eeef; }
+.card .rise { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 11; stroke-dashoffset: calc(9px - 9px * var(--k, 1)); } .card .bulb { fill: var(--orange); stroke: none; }
+.card .needle { stroke: var(--orange); stroke-width: 2; transform-origin: 12px 15px; rotate: calc(-80deg + 150deg * var(--k, 1)); }
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; } .trace.on { display: block; }
+.trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; } .trace .halo { stroke: #e2622b66; stroke-width: 18; } .trace .line { stroke: #fff; stroke-width: 5; } .trace circle { fill: var(--orange); stroke: #fff; stroke-width: 4; }
 
 .climb { padding-block: 128px 112px; background: var(--night); color: var(--pale); }
 /* The words stand in the empty sky above the valley. */
@@ -118,6 +123,7 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
   dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 @media (max-width: 600px) {
+  .card { right: auto; left: 50%; top: 112px; translate: -50% 8px; min-width: 0; width: max-content; max-width: calc(100vw - 48px); padding: 16px 24px 16px 16px; } .card.on { translate: -50%; } .card.low { left: auto; right: 24px; top: 27svh; translate: 0 8px; } .card.low.on { translate: 0; } .card b { font-size: 1.375rem; } .card svg { width: 40px; height: 40px; } .card p { white-space: normal; }
   body { font-size: 1rem; } header { height: 72px; } .hero { --fade: 46%; }
   .lead p { font-size: 1.0625rem; margin-top: 16px; padding-right: 0; } .go { margin-top: 24px; padding-right: 60px; }
   .chart { margin-inline: -24px; margin-top: 120px; } .ground text { font-size: 30px; } .ends span { left: 24px !important; bottom: -28px; } .climb input { margin-top: 56px; }
@@ -126,3 +132,4 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
   .proof ul { grid-template-columns: 1fr 1fr; } .proof li:last-child { grid-column: 1 / -1; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
+@media (max-width: 380px) { .card { gap: 12px; padding: 12px 20px 12px 12px; } .card b { font-size: 1.1875rem; } .card .place, .card .small { font-size: .9375rem; } }

@@ -3,27 +3,42 @@ const $ = (s) => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, thrifty = navigator.connection?.saveData;
 
 // The film: a tall cut for phones held upright, a wide one for everything else.
-const video = $('video'), spot = $('.spot'), hold = $('.hold'), tall = matchMedia('(max-aspect-ratio: 4/5)');
+const video = $('video'), card = $('.card'), trace = $('.trace'), hold = $('.hold'), tall = matchMedia('(max-aspect-ratio: 4/5)');
 let shown = null;
-function place(s) {
-  const upright = tall.matches, w = video.clientWidth, h = video.clientHeight, vw = upright ? 720 : 1920, vh = upright ? 1280 : 1080, k = Math.max(w / vw, h / vh);
-  const fx = upright ? 0.5 : s[3] / 100; // the tall cut is centred on the summit
-  spot.style.translate = `${w / 2 + (fx - 0.5) * vw * k}px ${h / 2 + (s[4] / 100 - 0.5) * vh * k}px`;
+// Where a traced route is now: its points are given for a few moments of the scene, because the camera moves.
+function route(p, t) {
+  let i = p.at.findIndex((a) => a > t); if (i < 0) i = p.at.length - 1; i = Math.max(i, 1);
+  const k = Math.min(1, Math.max(0, (t - p.at[i - 1]) / (p.at[i] - p.at[i - 1])));
+  return p.points[i - 1].map(([x, y], n) => [x + (p.points[i][n][0] - x) * k, y + (p.points[i][n][1] - y) * k]);
 }
+const curve = (q) => q.reduce((d, [x, y], i) => { if (!i) return `M${x} ${y}`; const a = q[Math.max(i - 2, 0)], b = q[i - 1], e = q[Math.min(i + 1, q.length - 1)]; return `${d}C${b[0] + (x - a[0]) / 6} ${b[1] + (y - a[1]) / 6} ${x - (e[0] - b[0]) / 6} ${y - (e[1] - b[1]) / 6} ${x} ${y}`; }, '');
+const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 function tell(at) {
-  const s = data.film.find((f) => at >= f[0] && at < f[1]) ?? data.film[0];
-  const near = at - s[0] < 0.25 || s[1] - at < 0.42;
-  if (s !== shown) { shown = s; spot.querySelector('span').textContent = s[2]; spot.classList.toggle('bare', s[3] === null); if (s[3] === null) spot.style.translate = ''; else place(s); }
-  spot.classList.toggle('on', !near || video.paused);
+  const i = Math.floor(at / data.step) % data.film.length, s = data.film[i], t = at % data.step;
+  if (i !== shown) {
+    shown = i; card.querySelector('svg').innerHTML = data.icons[s.icon]; card.dataset.icon = s.icon;
+    card.querySelector('.place').textContent = s.place; card.querySelector('b').textContent = s.big; card.querySelector('.small').textContent = s.small;
+    trace.classList.toggle('on', !!s.path); card.classList.toggle('low', !!s.low);
+    if (tall.matches) trace.setAttribute('viewBox', `${Math.min(Math.max(1920 * s.x - 304, 0), 1312)} 0 608 1080`); else trace.setAttribute('viewBox', '0 0 1920 1080');
+  }
+  card.classList.toggle('on', still || video.paused || (t > 0.4 && t < data.step - 0.25));
+  const k = still || video.paused ? 1 : ease((t - 0.5) / 1.3);
+  card.style.setProperty('--k', k);
+  if (s.count) card.querySelector('b').textContent = Math.round(s.count[0] + (s.count[1] - s.count[0]) * k) + s.count[2];
+  if (s.path) {
+    const q = route(s.path, t), d = curve(q);
+    for (const p of trace.querySelectorAll('path')) { p.setAttribute('d', d); p.style.strokeDashoffset = 1 - k; }
+    const h = trace.querySelector('.line'), e = h.getPointAtLength(h.getTotalLength() * k), c = trace.querySelector('circle'); c.setAttribute('cx', e.x); c.setAttribute('cy', e.y);
+    trace.style.opacity = Math.min(1, Math.max(0, (t - 0.35) / 0.2, 0)) * Math.min(1, (data.step - t) / 0.2);
+  }
 }
 function setFilm() { if (tall.matches) video.poster = video.dataset.poster; shown = null; const t = video.currentTime; video.src = tall.matches ? video.dataset.tall : video.dataset.wide; video.currentTime = t; }
 const label = () => { hold.classList.toggle('off', video.paused); hold.setAttribute('aria-label', video.paused ? data.play : data.pause); };
 video.addEventListener('play', label); video.addEventListener('pause', label);
 hold.addEventListener('click', () => { if (!video.src) setFilm(); if (video.paused) video.play(); else video.pause(); });
 tall.addEventListener('change', () => { if (video.src) { const on = !video.paused; setFilm(); if (on) video.play(); } });
-addEventListener('resize', () => { if (shown && shown[3] !== null) place(shown); });
 if (tall.matches) video.poster = video.dataset.poster;
-tell(0.5); label();
+tell(1.9); label();
 if (!still && !thrifty) { setFilm(); video.play().catch(label); }
 const frame = () => { if (!video.paused) tell(video.currentTime); requestAnimationFrame(frame); };
 requestAnimationFrame(frame);

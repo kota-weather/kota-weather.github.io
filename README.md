@@ -10,8 +10,13 @@ The page that says what Kota is and leads to the app, in English and Macedonian.
 
 ## The film
 
-Peaks are drawn in Blender from measured heights (swisstopo, Copernicus DEM, ArcticDEM). `source/film/peaks.json` holds the camera and light for each. `night.sh` renders whatever is missing, `join.py` joins the peaks and the clips. Rock texture, snow cover, clouds and light are drawn, not photographed.
+Twelve real clips, 2.5 seconds each, 30 seconds in a loop. `scenes.json` holds the order, where each clip starts, the crop for phones, the weather card in both languages and the two traced routes (points in the 1920 x 1080 picture, for a few moments of the scene). The page draws the cards and routes, so their text is sharp and can be translated; the readings are examples, and the footer says so.
 
-Clips from Pexels: rainforest 37218117, desert 33665977, forest 10292320, village 15848622, sea 31292289.
+`python source/film/cut.py <ffmpeg> <clips folder> <work folder>` cuts the clips and writes `site/film/`. Lightning must stay under three flashes a second, so that scene runs slowed down. `source/check/scenes.mjs` takes a picture of every scene.
+
+- Pexels (Pexels licence): rainforest 39621813, desert 33665977, sea 31292289, village 15848622, pine forest 10292320.
+- Mixkit (Stock Video Free License; never use clips marked "Restricted"): city 2034, rock face 4387, snow ridge 3378, storm 4423, ski slope 3338, forest trail 44340, above the clouds 4695.
+
+The earlier 3D peaks (Matterhorn, K2, Denali, Aconcagua, Korab) are kept for later: `peaks.json`, `scene.py`, `night.sh`, `join.py`. They need the credits for swisstopo, Copernicus DEM and ArcticDEM if they are shown again.
 
 Font: Commissioner, SIL Open Font License 1.1 (`site/fonts/LICENSE.txt`). Data credits are in the page footer.

@@ -5,7 +5,13 @@ source/film/*
 !source/film/prep.py
 !source/film/scene.py
 !source/film/join.py
+!source/film/cut.py
 !source/film/climb.py
 !source/film/shoot.sh
 !source/film/night.sh
 !source/film/peaks.json
+!source/check/
+source/check/*
+!source/check/scenes.mjs
+!source/check/cdpg.mjs
+!source/check/contrast.mjs
