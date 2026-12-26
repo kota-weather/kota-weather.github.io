@@ -27,37 +27,31 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e; 
 addEventListener('appinstalled', () => { offer = null; });
 $('.get').addEventListener('click', (e) => { if (!offer) return; e.preventDefault(); offer.prompt(); offer = null; });
 
-// The checked forecasts as a mountain: one dot for 20 of them, standing where their error was, from 8 degrees too cold to 8 too warm.
-const data = JSON.parse($('#data').textContent), canvas = $('canvas'), sum = $('.sum b'), N = +sum.dataset.n, end = sum.textContent, mark = end.replace(/\d/g, '')[0], EACH = 20, SPAN = 8;
-const upto = data.bins.reduce((a, b) => (a.push(a.at(-1) + b), a), [0]);
-// How many errors lie below d degrees.
-const below = (d) => { const x = Math.min(data.bins.length, Math.max(0, (d - data.first) / data.step + 0.5)), i = Math.floor(x); return upto[i] + (data.bins[i] ?? 0) * (x - i); };
-let wide = 0, cell, piles, high, now = still ? 1 : 0;
-function field() {
-  const dpr = devicePixelRatio || 1; wide = canvas.clientWidth; const w = Math.round(wide * dpr), cols = wide < 700 ? 113 : 161;
-  cell = w / cols; piles = Array.from({ length: cols }, (_, i) => Math.round((below(((i + 1) / cols * 2 - 1) * SPAN) - below((i / cols * 2 - 1) * SPAN)) / EACH)); high = Math.max(...piles);
-  canvas.width = w; canvas.height = Math.ceil(high * cell); canvas.style.height = `${canvas.height / dpr}px`; draw();
-}
-// The dots fall into place from the middle outwards; k runs from 0 to 1.
-function draw() {
-  const c = canvas.getContext('2d'), half = (piles.length - 1) / 2; c.clearRect(0, 0, canvas.width, canvas.height);
-  piles.forEach((n, i) => {
-    const away = Math.abs(i - half) / half, k = Math.min(1, Math.max(0, now * 1.6 - away * 0.6)), up = Math.round(n * (1 - (1 - k) ** 3)), x = (i + 0.5) * cell;
-    c.fillStyle = i === half ? '#e2622b' : away * SPAN <= 2 ? '#f3f5f4' : '#6f818b'; c.beginPath();
-    for (let j = 0; j < up; j++) { const y = canvas.height - (j + 0.5) * cell; c.moveTo(x + cell * 0.33, y); c.arc(x, y, cell * 0.33, 0, 7); }
-    c.fill();
-  });
-}
-field();
-new ResizeObserver(() => { if (canvas.clientWidth !== wide) field(); }).observe(canvas);
-if (!still) new IntersectionObserver(([e], o) => {
+// Runs once when the element comes into view: step gets 0 to 1.
+const once = (el, ms, step) => { if (still) return; step(0); new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect(); const start = performance.now();
-  requestAnimationFrame(function step(t) {
-    now = Math.min(1, Math.max(0, (t - start) / 2400)); draw();
-    sum.textContent = now < 1 ? String(Math.round(N * (1 - (1 - now) ** 3))).replace(/\B(?=(\d{3})+$)/g, mark) : end;
-    if (now < 1) requestAnimationFrame(step);
-  });
-}, { threshold: 0.2 }).observe(canvas);
+  requestAnimationFrame(function f(t) { const k = Math.min(1, Math.max(0, (t - start) / ms)); step(k); if (k < 1) requestAnimationFrame(f); });
+}, { threshold: 0.3 }).observe(el); };
+
+// The number of checked forecasts counts up.
+const sum = $('.sum b'), N = +sum.dataset.n, end = sum.textContent, mark = end.replace(/\d/g, '')[0];
+once(sum, 2400, (k) => { sum.textContent = k < 1 ? String(Math.round(N * (1 - (1 - k) ** 3))).replace(/\B(?=(\d{3})+$)/g, mark) : end; });
+
+// The days of the test go by one after another, and the two counts with them.
+const box = $('.bars'), bars = [...box.querySelectorAll('i')], counts = document.querySelectorAll('.tally b');
+once(box, 4500, (k) => {
+  const n = Math.round(k * bars.length), back = bars.slice(0, n).filter((b) => b.className.includes('back')).length;
+  bars.forEach((b, i) => b.classList.toggle('wait', i >= n)); counts[0].textContent = n - back; counts[1].textContent = back;
+});
+// Pointing, tapping or the arrow keys read one day.
+const line = $('.read'), tip = line.textContent;
+let day = -1;
+const read = (i) => { day = i; line.textContent = i < 0 ? tip : bars[i].dataset.t; box.classList.toggle('one', i >= 0); bars.forEach((b, j) => b.classList.toggle('on', j === i)); };
+const near = (e) => { const x = e.clientX, far = bars.map((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - x); }), least = Math.min(...far); read(least > 24 ? -1 : far.indexOf(least)); };
+box.addEventListener('pointermove', near); box.addEventListener('pointerdown', near);
+box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') read(-1); });
+box.addEventListener('blur', () => read(-1));
+box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); read(Math.min(bars.length - 1, Math.max(0, day + d))); } });
 
 // The language menu closes when you click elsewhere or press Escape.
 const langs = $('.langs');

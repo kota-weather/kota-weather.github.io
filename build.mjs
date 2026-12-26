@@ -8,6 +8,8 @@ const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const CHECKS = { days: 87, stations: 8 };
 // How far off each of those forecasts was, in steps of 0.1 degrees: source/errors.mjs.
 const ERRORS = JSON.parse(read('errors.json'));
+// The trial of the learning on past days: for each day the average miss without and with it. The averages are over the 70 stations.
+const LEARNING = JSON.parse(read('learning.json')), TRIAL = { plain: 1.63, learned: 1.56 };
 const PIN = '<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 41C16 41 1.5 25.5 1.5 15.5a14.5 14.5 0 0 1 29 0C30.5 25.5 16 41 16 41Z"/><circle cx="16" cy="15.5" r="5.5"/></svg>';
 const LANGS = [['en', 'English', ''], ['mk', 'Македонски', 'mk/']];
 const TEXT = {
@@ -23,9 +25,14 @@ const TEXT = {
       ['Up high', 'Freezing level, snow depth, and a temperature for the real height of the ground'],
       ['On the map', 'Rain, temperature and wind over the terrain in 3D, with a satellite view when you want it']],
     alt: ['Kota with a pin on the Matterhorn and the weather there now', 'Kota in Oymyakon: −48°, with the models between −52° and −38°', 'The models for Oymyakon side by side'],
-    mh: 'When the models disagree, you see it', mp: 'No single forecast is right every time. Kota asks several weather models, shows the middle value and counts how many come close to it.', mq: 'This is Oymyakon in Siberia, one of the coldest villages on Earth. The models put the same moment anywhere from −52° to −38°. A gap like that tells you to treat the number as a rough guess.',
+    mh: 'When the models disagree, you see it', mp: 'No single forecast is right every time. Kota asks several weather models, shows the middle value and counts how many come close to it. Where Kota has learned from weather stations, the temperature for the first three days also leans towards the models that came closest to them.', mq: 'This is Oymyakon in Siberia, one of the coldest villages on Earth. The models put the same moment anywhere from −52° to −38°. A gap like that tells you to treat the number as a rough guess.',
     kh: 'Checked against real weather stations', kp: 'Every day Kota compares what the models said a day earlier with what the stations measured.',
-    dots: 'Every dot is 20 forecasts from single models, placed by how far off they were. {p}% landed within 2° of what the station measured.', axis: ['Too cold', 'Exactly right', 'Too warm'], k: ['forecasts checked', 'days compared', 'weather stations', 'Kota’s average miss, a day ahead'], miss: 'Kota misses by {v}° in the valleys and {m}° on the mountains, where forecasting is harder. We publish it so you can watch whether it gets smaller.', upto: 'Up to 21 December 2026; the few that were more than 8° off are not drawn. The stations are in and around North Macedonia.', scores: 'See all the results',
+    k: ['forecasts checked', 'days compared', 'weather stations', 'Kota’s average miss, a day ahead'], miss: 'Kota misses by {v}° in the valleys and {m}° on the mountains, where forecasting is harder. We publish it so you can watch whether it gets smaller.', upto: 'Up to 21 December 2026. The stations are in the Balkans.', scores: 'See all the results',
+    lh: 'On most days, learning brought Kota closer', lp: 'Every day Kota looks at which models came closest to the weather stations in the past month, and leans towards them. We start in the Balkans; the goal is the whole world.',
+    tally: ['days closer', 'days not closer'], key: ['A step closer to the measured temperature', 'A step back'], zones: ['Test on past days', 'In the app'], bars: 'One bar for each day of the test: {g} of {n} days came closer to the measured temperature. Use the arrow keys to read the days.',
+    day: '{d}: off by {p}° without learning, {l}° with it.', diff: ['{g}° closer.', '{g}° further off.', 'No difference.'], tip: 'One bar is one day. Point at it or tap it to read it.',
+    test: 'Temperature a day ahead at about 70 weather stations, each judged only by what the others had taught. On average the miss fell from {p}° to {l}°. In the app the learning started on 26 December 2026; those days will be added once they are measured.',
+    months: ['October', 'November', 'December'],
     ph: 'On your phone, without an app store', pp: 'It opens from your home screen like any other app. Without a connection, places you saved or opened recently still show their last forecast.',
     ios: ['Open Kota in Safari', 'Tap Share', 'Choose “Add to Home Screen”'], and: ['Open Kota in Chrome', 'Open the menu with three dots', 'Choose “Install app” or “Add to Home screen”'],
     f1: 'Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.', privacy: 'Privacy', f2: 'Visits to this page are counted by GoatCounter: the country, the kind of browser and device, and the site you came from. It uses no cookies and does not store your IP address. Browsers that ask not to be tracked are not counted. GitHub hosts the page and, like any host, sees your IP address.', f3: 'What the app itself sends is explained in the app, under Settings, Privacy and licences. “Report a problem” opens a form run by Tally, another company, which receives what you write there and your IP address.',
@@ -44,9 +51,14 @@ const TEXT = {
       ['На височина', 'Нулта изотерма, снежна покривка и температура за вистинската височина на теренот'],
       ['На картата', 'Врнежи, температура и ветер врз 3D терен, и сателитски приказ кога ви треба']],
     alt: ['Kota со ознака на Матерхорн и времето таму во моментов', 'Kota во Ојмјакон: −48°, а моделите се меѓу −52° и −38°', 'Моделите за Ојмјакон еден до друг'],
-    mh: 'Кога моделите не се согласуваат, тоа се гледа', mp: 'Ниту една прогноза не погодува секогаш. Kota прашува повеќе прогностички модели, ја прикажува средната вредност и брои колку од нив се блиску до неа.', mq: 'Ова е Ојмјакон во Сибир, едно од најстудените села на Земјата. За истиот момент моделите даваат од −52° до −38°. Волкава разлика значи дека бројката е само груба проценка.',
+    mh: 'Кога моделите не се согласуваат, тоа се гледа', mp: 'Ниту една прогноза не погодува секогаш. Kota прашува повеќе прогностички модели, ја прикажува средната вредност и брои колку од нив се блиску до неа. Таму каде што Kota научила од метеоролошки станици, температурата за првите три дена се приближува и кон моделите што биле најблиску до нив.', mq: 'Ова е Ојмјакон во Сибир, едно од најстудените села на Земјата. За истиот момент моделите даваат од −52° до −38°. Волкава разлика значи дека бројката е само груба проценка.',
     kh: 'Проверено со вистински метеоролошки станици', kp: 'Секој ден Kota го споредува она што моделите го кажале еден ден порано со она што станиците го измериле.',
-    dots: 'Секоја точка е 20 прогнози од поединечни модели, поставена според тоа колку погрешиле. {p}% отстапувале најмногу 2° од она што станицата го измерила.', axis: ['Премногу студено', 'Точно', 'Премногу топло'], k: ['проверени прогнози', 'споредени денови', 'метеоролошки станици', 'просечно отстапување на Kota, еден ден однапред'], miss: 'Kota отстапува {v}° во котлините и {m}° на планините, каде што е потешко да се прогнозира. Го објавуваме тоа за да можете да следите дали се намалува.', upto: 'Заклучно со 21 декември 2026; малкуте со отстапување над 8° не се нацртани. Станиците се во Македонија и околината.', scores: 'Сите резултати',
+    k: ['проверени прогнози', 'споредени денови', 'метеоролошки станици', 'просечно отстапување на Kota, еден ден однапред'], miss: 'Kota отстапува {v}° во котлините и {m}° на планините, каде што е потешко да се прогнозира. Го објавуваме тоа за да можете да следите дали се намалува.', upto: 'Заклучно со 21 декември 2026. Станиците се на Балканот.', scores: 'Сите резултати',
+    lh: 'Во повеќето денови, учењето ја приближи Kota до измереното', lp: 'Секој ден Kota проверува кои модели биле најблиску до метеоролошките станици во изминатиот месец и се приближува кон нив. Почнуваме од Балканот, а целта е целиот свет.',
+    tally: ['дена поблиску', 'дена без подобрување'], key: ['Чекор поблиску до измерената температура', 'Чекор назад'], zones: ['Проба на минати денови', 'Во апликацијата'], bars: 'По еден столб за секој ден од пробата: во {g} од {n} дена прогнозата е поблиску до измерената температура. Со стрелките на тастатурата се читаат деновите.',
+    day: '{d}: отстапување {p}° без учење, {l}° со учење.', diff: ['{g}° поблиску.', '{g}° подалеку.', 'Без разлика.'], tip: 'Еден столб е еден ден. Допрете го или покажете на него за да го прочитате.',
+    test: 'Температура за еден ден однапред на околу 70 метеоролошки станици, секоја оценета само според она што го научиле другите. Просечното отстапување се намали од {p}° на {l}°. Во апликацијата учењето почна на 26 декември 2026; тие денови ќе се додадат кога ќе бидат измерени.',
+    months: ['октомври', 'ноември', 'декември'],
     ph: 'На телефон, без продавница за апликации', pp: 'Се отвора од почетниот екран како секоја друга апликација. Без интернет, зачуваните и неодамна отворените места сè уште ја прикажуваат последната прогноза.',
     ios: ['Отворете ја Kota во Safari', 'Допрете „Share“', 'Изберете „Add to Home Screen“'], and: ['Отворете ја Kota во Chrome', 'Отворете го менито со три точки', 'Изберете „Инсталирај апликација“ или „Додај на почетен екран“'],
     f1: 'Kota е бесплатна, без сметка и без реклами. Помага при планирање и не е официјално предупредување. Пред да одите на планина, проверете ги и официјалните предупредувања.', privacy: 'Приватност', f2: 'Посетите на оваа страница ги брои GoatCounter: земјата, видот на прелистувачот и уредот, и страницата од која доаѓате. Не користи колачиња и не ја чува вашата IP-адреса. Прелистувачите што бараат да не бидат следени не се бројат. Страницата е на GitHub, кој како секој сервер ја гледа вашата IP-адреса.', f3: 'Што испраќа самата апликација е објаснето во неа, во Поставки, Приватност и лиценци. „Пријави проблем“ отвора образец на Tally, друга компанија, која го добива тоа што ќе го напишете и вашата IP-адреса.',
@@ -59,6 +71,26 @@ const LINKS = { om: link('https://open-meteo.com/', 'Open-Meteo.com'), cc: link(
 const list = (items) => `<ol>${items.map((i) => `<li>${i}</li>`).join('')}</ol>`;
 const dec = (n, lang) => n.toFixed(1).replace('.', lang === 'mk' ? ',' : '.');
 const num = (n, lang) => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'mk' ? '.' : ',');
+const dec2 = (n, lang) => n.toFixed(2).replace('.', lang === 'mk' ? ',' : '.');
+const fill = (text, values) => text.replace(/\{(\w)\}/g, (_, k) => values[k]);
+// One bar a day on a true calendar, so days without readings stay empty; then a gap, and room for the first days in the app.
+function learning(t, lang) {
+  const at = (d) => Date.parse(d) / 864e5, first = at(LEARNING[0][0]), test = at(LEARNING.at(-1)[0]) - first + 1, live = 7, all = test + 3 + live;
+  const gains = LEARNING.map(([, p, l]) => p - l), top = Math.max(...gains), span = top - Math.min(...gains), good = gains.filter((g) => g > 0).length;
+  const pc = (x) => `${+(x * 100).toFixed(2)}%`, name = (d) => `${+d.slice(8)} ${t.months[d.slice(5, 7) - 10]}`;
+  const bars = LEARNING.map(([d, p, l], i) => {
+    // The difference of the two shown figures, so that the sentence adds up.
+    const g = gains[i], shown = (Math.round(p * 100) - Math.round(l * 100)) / 100;
+    const text = `${fill(t.day, { d: name(d), p: dec2(p, lang), l: dec2(l, lang) })} ${fill(t.diff[shown > 0 ? 0 : shown < 0 ? 1 : 2], { g: dec2(Math.abs(shown), lang) })}`;
+    return `<i${g > 0 ? '' : ' class="back"'} style="left:${pc((at(d) - first) / all)};top:${pc((top - Math.max(g, 0)) / span)};height:${pc(Math.abs(g) / span)}" data-t="${text}"></i>`;
+  }).join('');
+  const day = (d) => `<span style="left:${pc((at(d) - first) / all)}">${name(d)}</span>`;
+  return `<section class="learn"><div class="say"><h2>${t.lh}</h2><p>${t.lp}</p></div>
+<div class="tally"><p><b>${good}</b>${t.tally[0]}</p><p><b>${LEARNING.length - good}</b>${t.tally[1]}</p></div>
+<div class="bars" tabindex="0" role="img" aria-label="${fill(t.bars, { g: good, n: LEARNING.length })}" style="--day:${pc(1 / all)}"><u style="top:${pc(top / span)};width:${pc(test / all)}"></u><u class="live" style="top:${pc(top / span)};width:${pc(live / all)}"></u>${bars}</div>
+<div class="when" aria-hidden="true">${day('2026-10-24')}${day('2026-11-15')}${day('2026-12-07')}<span>${name('2026-12-26')}</span><b>${t.zones[0]}</b><b>${t.zones[1]}</b></div>
+<p class="key"><span>${t.key[0]}</span><span>${t.key[1]}</span></p><p class="read" aria-live="polite">${t.tip}</p><p class="small">${fill(t.test, { p: dec2(TRIAL.plain, lang), l: dec2(TRIAL.learned, lang) })}</p></section>`;
+}
 function page(lang) {
   const t = TEXT[lang], up = lang === 'en' ? '' : '../', here = HOME + (lang === 'en' ? '' : `${lang}/`);
   const menu = `<details class="langs"><summary>${t.langs}</summary><ul>${LANGS.map(([l, name, dir]) => `<li><a href="${up}${dir || './'}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
@@ -105,12 +137,12 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${HOME}
 <div class="device">${shot('now', 0)}</div></section>
 <section class="agree"><div class="pair"><div class="device">${shot('split', 1)}</div><div class="device">${shot('models', 2)}</div></div><div class="say"><h2>${t.mh}</h2><p>${t.mp}</p><p>${t.mq}</p></div></section>
 <section class="proof"><div class="say"><h2>${t.kh}</h2><p>${t.kp}</p></div>
-<p class="sum"><b data-n="${ERRORS.checks}">${num(ERRORS.checks, lang)}</b>${t.k[0]}</p><canvas aria-hidden="true"></canvas><p class="axis" aria-hidden="true"><span>−8°<br>${t.axis[0]}</span><span>0°<br>${t.axis[1]}</span><span>+8°<br>${t.axis[2]}</span></p><p class="dots">${t.dots.replace('{p}', Math.round((ERRORS.within2 / ERRORS.checks) * 100))}</p>
+<p class="sum"><b data-n="${ERRORS.checks}">${num(ERRORS.checks, lang)}</b>${t.k[0]}</p>
 <ul><li><b>${CHECKS.days}</b>${t.k[1]}</li><li><b>${CHECKS.stations}</b>${t.k[2]}</li><li><b>${dec(ERRORS.kota.all, lang)}°</b>${t.k[3]}</li></ul><p class="small">${t.miss.replace('{v}', dec(ERRORS.kota.valley, lang)).replace('{m}', dec(ERRORS.kota.mountain, lang))} ${t.upto} ${link('https://github.com/kota-weather/app/tree/scores', t.scores)}</p></section>
+${learning(t, lang)}
 <section class="phone" id="phone"><div class="say"><h2>${t.ph}</h2><p>${t.pp}</p></div><div class="steps"><div><h3>iPhone</h3>${list(t.ios)}</div><div><h3>Android</h3>${list(t.and)}</div></div></section>
 </main>
 <footer><div><p>${t.f1}</p><h2>${t.privacy}</h2><p>${t.f2}</p><p>${t.f3}</p></div><div><p>${t.data.replace(/\{(\w+)\}/g, (_, k) => LINKS[k])}</p><ul><li>${link('https://tally.so/r/Eq0e62', t.report)}</li><li>${link('https://github.com/kota-weather/app', t.code)}</li><li>${link(`${APP}licences.txt`, t.credits)}</li></ul></div></footer>
-<script type="application/json" id="data">${JSON.stringify({ first: ERRORS.first, step: ERRORS.step, bins: ERRORS.bins })}</script>
 <script src="${up}page.js"></script>
 </body>
 </html>
