@@ -4,18 +4,17 @@ The page that says what Kota is and leads to the app, in English and Macedonian.
 
 - `build.mjs` holds the texts and the page template. `node build.mjs` writes `site/`, which is what gets published.
 - To add a language: add it to `LANGS` and `TEXT` in `build.mjs`, and add app screens for it in `site/img/`.
-- `film.json` says which place the film shows when, so the pin and the name follow it. `source/film/join.py` writes it together with the film.
-- `climb.json` is a real forecast from Open-Meteo, read on 2026-12-26 for 12:00 that day, along the way from Zermatt to the Matterhorn. It is a fixed example, not live.
-- The station figures are counted from the app's `scores` branch, up to 2026-12-21.
+- Kilimanjaro is the app's own satellite view, with the forecast for noon on 2026-12-26 in Moshi and on the summit. Oymyakon is two screens of the app from the same day. Both are fixed examples, not live. Satellite view: EOxCloudless, CC BY-NC-SA 4.0, so it is for non-commercial use only.
+- `errors.json` holds how far off each of the 81,180 day-ahead forecasts was. `node source/errors.mjs <app folder>` counts them again from the public archives; change the dates in it to extend the period.
 
 ## The film
 
-Twelve real clips, 2.5 seconds each, 30 seconds in a loop. `scenes.json` holds the order, where each clip starts, the crop for phones, the weather card in both languages and the two traced routes (points in the 1920 x 1080 picture, for a few moments of the scene). The page draws the cards and routes, so their text is sharp and can be translated; the readings are examples, and the footer says so.
+Twelve real clips, 2.5 seconds each, 30 seconds in a loop. `scenes.json` holds the order, where each clip starts and the crop for phones. A tap on the picture stops or starts the film.
 
-`python source/film/cut.py <ffmpeg> <clips folder> <work folder>` cuts the clips and writes `site/film/`. Lightning must stay under three flashes a second, so that scene runs slowed down. `source/check/scenes.mjs` takes a picture of every scene.
+`python source/film/cut.py <ffmpeg> <clips folder> <work folder>` cuts the clips and writes `site/film/`. Lightning must stay under three flashes a second, so that scene runs slowed down. `source/check/contrast.mjs` measures the text over every scene.
 
 - Pexels (Pexels licence): rainforest 39621813, desert 33665977, sea 31292289, village 15848622, pine forest 10292320.
-- Mixkit (Stock Video Free License; never use clips marked "Restricted"): city 2034, rock face 4387, snow ridge 3378, storm 4423, ski slope 3338, forest trail 44340, above the clouds 4695.
+- Mixkit (Stock Video Free License; never use clips marked "Restricted"): city 2034, snowy peaks 4396, snow ridge 3378, storm 4423, stars over the Matterhorn 4281, forest trail 44340, above the clouds 4695.
 
 The earlier 3D peaks (Matterhorn, K2, Denali, Aconcagua, Korab) are kept for later: `peaks.json`, `scene.py`, `night.sh`, `join.py`. They need the credits for swisstopo, Copernicus DEM and ArcticDEM if they are shown again.
 

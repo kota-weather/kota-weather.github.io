@@ -1,5 +1,6 @@
 draft/
 source/*
+!source/errors.mjs
 !source/film/
 source/film/*
 !source/film/prep.py
@@ -12,6 +13,5 @@ source/film/*
 !source/film/peaks.json
 !source/check/
 source/check/*
-!source/check/scenes.mjs
 !source/check/cdpg.mjs
 !source/check/contrast.mjs
