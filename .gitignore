@@ -17,3 +17,4 @@ source/film/*
 source/check/*
 !source/check/cdpg.mjs
 !source/check/contrast.mjs
+!source/check/film.mjs

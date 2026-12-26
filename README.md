@@ -9,7 +9,7 @@ The page that says what Kota is and leads to the app, in English and Macedonian.
 
 ## The film
 
-Twelve real clips, 2.5 seconds each, 30 seconds in a loop. `scenes.json` holds the order, where each clip starts and the crop for phones. A tap on the picture stops or starts the film.
+Twelve real clips, 2.5 seconds each, 30 seconds in a loop. `scenes.json` holds the order, where each clip starts and the crop for phones. It starts by itself and has no pause; people who ask their device for less motion see a still picture.
 
 `python source/film/cut.py <ffmpeg> <clips folder> <work folder>` cuts the clips and writes `site/film/`. Lightning must stay under three flashes a second, so that scene runs slowed down. `source/check/contrast.mjs` measures the text over every scene.
 

@@ -1,17 +1,24 @@
 const $ = (s) => document.querySelector(s);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches, thrifty = navigator.connection?.saveData;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// The film: a tall cut for phones held upright, a wide one for everything else.
+// The film: a tall cut for phones held upright, a wide one for everything else. It starts by itself, loops, and has no pause.
 const video = $('video'), tall = matchMedia('(max-aspect-ratio: 4/5)');
-function setFilm() { if (tall.matches) video.poster = video.dataset.poster; const t = video.currentTime; video.src = tall.matches ? video.dataset.tall : video.dataset.wide; video.currentTime = t; }
-tall.addEventListener('change', () => { if (video.src) { const on = !video.paused; setFilm(); if (on) video.play().catch(() => {}); } });
-if (tall.matches) video.poster = video.dataset.poster;
-if (!still && !thrifty) { setFilm(); video.play().catch(() => {}); }
-// A tap on the picture stops the film or starts it again.
-$('.hero').addEventListener('click', (e) => { if (e.target.closest('a')) return; if (!video.src) setFilm(); if (video.paused) video.play().catch(() => {}); else video.pause(); });
-// Rest while nobody is looking.
-let rest = false;
-new IntersectionObserver(([e]) => { if (!e.isIntersecting && !video.paused) { video.pause(); rest = true; } else if (e.isIntersecting && rest) { rest = false; video.play().catch(() => {}); } }).observe(video);
+let seen = true;
+const play = () => { if (seen && !still && !document.hidden && video.paused) video.play().catch(() => {}); };
+function setFilm() {
+  if (tall.matches) video.poster = video.dataset.poster;
+  if (still) return;
+  const t = video.currentTime; video.src = tall.matches ? video.dataset.tall : video.dataset.wide; video.currentTime = t; play();
+}
+video.muted = true;
+setFilm();
+tall.addEventListener('change', setFilm);
+// A phone that saves battery may refuse to start a film by itself; then the first touch or scroll starts it.
+for (const e of ['canplay', 'pause']) video.addEventListener(e, play);
+for (const e of ['pointerup', 'touchend', 'scroll', 'keydown', 'pageshow']) addEventListener(e, play, { passive: true });
+document.addEventListener('visibilitychange', play);
+// Rest while the film is scrolled out of sight.
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else video.pause(); }).observe(video);
 
 // The checked forecasts as a mountain: one dot for 20 of them, standing where their error was, from 8 degrees too cold to 8 too warm.
 const data = JSON.parse($('#data').textContent), canvas = $('canvas'), sum = $('.sum b'), N = +sum.dataset.n, end = sum.textContent, mark = end.replace(/\d/g, '')[0], EACH = 20, SPAN = 8;

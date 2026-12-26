@@ -13,8 +13,8 @@ const LANGS = [['en', 'English', ''], ['mk', 'Македонски', 'mk/']];
 const TEXT = {
   en: {
     title: 'Kota: weather for any place on Earth', about: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on. Free, no account, no ads.',
-    langs: 'Languages', h1: 'No blind ground', lead: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on.',
-    open: 'Open Kota', get: 'Put it on your phone', down: 'Scroll to the next part', stop: 'Stop or start the film', film: 'Twelve real places: a rainforest, a desert, a city, snowy peaks, a forest trail, a storm, the sea, a ridge, a pine forest, a mountain under the stars, a village and a view above the clouds',
+    langs: 'Languages', h1: 'No blind ground', lead: 'Weather for, well, anywhere on Earth. Any time.',
+    open: 'Open Kota', get: 'Put it on your phone', down: 'Scroll to the next part', film: 'Twelve real places: a rainforest, a desert, a city, snowy peaks, a forest trail, a storm, the sea, a ridge, a pine forest, a mountain under the stars, a village and a view above the clouds',
     ch: 'The weather where you are going, not where the nearest town is', cp: 'Moshi and the summit of Kilimanjaro are 30 km apart. At noon on 26 December 2026 the forecast was 27° in the town and −5° at the top. Kota reads the height of the exact spot you tap.',
     town: 'Moshi', peak: 'Kilimanjaro', high: ['848 m', '5,895 m'], view: 'Kilimanjaro above the town of Moshi, in Kota’s satellite view',
     eh: 'Everything you check before you go, in one place', groups: [
@@ -34,8 +34,8 @@ const TEXT = {
   },
   mk: {
     title: 'Kota: времето за секое место на Земјата', about: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели. Бесплатно, без сметка и без реклами.',
-    langs: 'Јазици', h1: 'Без слепи точки', lead: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели.',
-    open: 'Отвори ја Kota', get: 'Стави ја на телефон', down: 'Кон следниот дел', stop: 'Запри или пушти го филмот', film: 'Дванаесет вистински места: дождовна шума, пустина, град, снежни врвови, шумска патека, невреме, море, гребен, борова шума, планина под ѕвездите, село и поглед над облаците',
+    langs: 'Јазици', h1: 'Без слепи точки', lead: 'Времето за, па, секое место на Земјата. Во секое време.',
+    open: 'Отвори ја Kota', get: 'Стави ја на телефон', down: 'Кон следниот дел', film: 'Дванаесет вистински места: дождовна шума, пустина, град, снежни врвови, шумска патека, невреме, море, гребен, борова шума, планина под ѕвездите, село и поглед над облаците',
     ch: 'Времето таму каде што одите, а не во најблискиот град', cp: 'Моши и врвот на Килиманџаро се на 30 км еден од друг. На 26 декември 2026 напладне прогнозата беше 27° во градот и −5° на врвот. Kota ја зема височината токму на точката што ќе ја допрете.',
     town: 'Моши', peak: 'Килиманџаро', high: ['848 м', '5.895 м'], view: 'Килиманџаро над градот Моши, во сателитскиот приказ на Kota',
     eh: 'Сè што проверувате пред да тргнете, на едно место', groups: [
@@ -80,7 +80,7 @@ function page(lang) {
 <meta property="og:site_name" content="Kota">
 <meta property="og:url" content="${here}">
 <meta property="og:title" content="${t.h1}">
-<meta property="og:description" content="${t.lead}">
+<meta property="og:description" content="${t.about}">
 <meta property="og:image" content="${HOME}img/share-${lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -94,8 +94,7 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${HOME}
 <header><a class="brand" href="./">${PIN}Kota</a>${menu}</header>
 <main>
 <section class="hero">
-<video muted loop playsinline preload="none" poster="${up}film/poster.webp" aria-label="${t.film}" data-wide="${up}film/wide.mp4" data-tall="${up}film/tall.mp4" data-poster="${up}film/poster-tall.webp"></video>
-<button class="stop" type="button">${t.stop}</button>
+<video autoplay muted loop playsinline preload="auto" poster="${up}film/poster.webp" aria-label="${t.film}" data-wide="${up}film/wide.mp4" data-tall="${up}film/tall.mp4" data-poster="${up}film/poster-tall.webp"></video>
 <div class="lead"><h1>${t.h1}</h1><p>${t.lead}</p><div class="go"><a class="glass" href="${APP}${lang === 'en' ? '' : `?lang=${lang}`}"><span>${t.open}</span></a><a href="#phone">${t.get}</a></div></div>
 <a class="down" href="#place" aria-label="${t.down}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
