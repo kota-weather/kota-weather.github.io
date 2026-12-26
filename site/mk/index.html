@@ -2,13 +2,14 @@
 <html lang="mk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; manifest-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kota: времето за секое место на Земјата</title>
 <meta name="description" content="Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели. Бесплатно, без сметка и без реклами.">
 <meta name="theme-color" content="#0f161b">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="canonical" href="https://kota-weather.github.io/mk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kota">
@@ -30,7 +31,7 @@
 <main>
 <section class="hero">
 <video autoplay muted loop playsinline preload="auto" poster="../film/poster.webp" aria-label="Дванаесет вистински места: дождовна шума, пустина, град, снежни врвови, шумска патека, невреме, море, гребен, борова шума, планина под ѕвездите, село и поглед над облаците" data-wide="../film/wide.mp4" data-tall="../film/tall.mp4" data-poster="../film/poster-tall.webp"></video>
-<div class="lead"><h1>Без слепи точки</h1><p>Времето за, па, секое место на Земјата. Во секое време.</p><div class="go"><a class="glass" href="https://kota-weather.github.io/app/?lang=mk"><span>Отвори ја Kota</span></a><a href="#phone">Стави ја на телефон</a></div></div>
+<div class="lead"><h1>Без слепи точки</h1><p>Времето за, па, секое место на Земјата. Во секое време.</p><div class="go"><a class="glass" href="https://kota-weather.github.io/app/?lang=mk"><span>Отвори ја Kota</span></a><a class="get" href="#phone">Стави ја на телефон</a></div></div>
 <a class="down" href="#place" aria-label="Кон следниот дел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 <section class="place" id="place"><div class="say"><h2>Времето таму каде што одите, а не во најблискиот град</h2><p>Моши и врвот на Килиманџаро се на 30 км еден од друг. На 26 декември 2026 напладне прогнозата беше 27° во градот и −5° на врвот. Kota ја зема височината токму на точката што ќе ја допрете.</p></div>

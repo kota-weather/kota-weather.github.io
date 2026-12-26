@@ -20,6 +20,13 @@ document.addEventListener('visibilitychange', play);
 // Rest while the film is scrolled out of sight.
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else video.pause(); }).observe(video);
 
+// The page names the app's own manifest, so installing from here installs the app and not this page. Where the browser
+// offers it (Chrome on Android), the link does it at once; elsewhere it leads to the steps.
+let offer = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e; });
+addEventListener('appinstalled', () => { offer = null; });
+$('.get').addEventListener('click', (e) => { if (!offer) return; e.preventDefault(); offer.prompt(); offer = null; });
+
 // The checked forecasts as a mountain: one dot for 20 of them, standing where their error was, from 8 degrees too cold to 8 too warm.
 const data = JSON.parse($('#data').textContent), canvas = $('canvas'), sum = $('.sum b'), N = +sum.dataset.n, end = sum.textContent, mark = end.replace(/\d/g, '')[0], EACH = 20, SPAN = 8;
 const upto = data.bins.reduce((a, b) => (a.push(a.at(-1) + b), a), [0]);

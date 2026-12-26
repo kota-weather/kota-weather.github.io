@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; manifest-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kota: weather for any place on Earth</title>
 <meta name="description" content="Tap any place on Earth, from your street to a summit, and see what the weather models agree on. Free, no account, no ads.">
 <meta name="theme-color" content="#0f161b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="canonical" href="https://kota-weather.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kota">
@@ -30,7 +31,7 @@
 <main>
 <section class="hero">
 <video autoplay muted loop playsinline preload="auto" poster="film/poster.webp" aria-label="Twelve real places: a rainforest, a desert, a city, snowy peaks, a forest trail, a storm, the sea, a ridge, a pine forest, a mountain under the stars, a village and a view above the clouds" data-wide="film/wide.mp4" data-tall="film/tall.mp4" data-poster="film/poster-tall.webp"></video>
-<div class="lead"><h1>No blind ground</h1><p>Weather for, well, anywhere on Earth. Any time.</p><div class="go"><a class="glass" href="https://kota-weather.github.io/app/"><span>Open Kota</span></a><a href="#phone">Put it on your phone</a></div></div>
+<div class="lead"><h1>No blind ground</h1><p>Weather for, well, anywhere on Earth. Any time.</p><div class="go"><a class="glass" href="https://kota-weather.github.io/app/"><span>Open Kota</span></a><a class="get" href="#phone">Put it on your phone</a></div></div>
 <a class="down" href="#place" aria-label="Scroll to the next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 <section class="place" id="place"><div class="say"><h2>The weather where you are going, not where the nearest town is</h2><p>Moshi and the summit of Kilimanjaro are 30 km apart. At noon on 26 December 2026 the forecast was 27° in the town and −5° at the top. Kota reads the height of the exact spot you tap.</p></div>
