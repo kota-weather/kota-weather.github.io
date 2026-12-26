@@ -4,11 +4,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, thrifty = 
 // The film: a tall cut for phones held upright, a wide one for everything else.
 const video = $('video'), tall = matchMedia('(max-aspect-ratio: 4/5)');
 function setFilm() { if (tall.matches) video.poster = video.dataset.poster; const t = video.currentTime; video.src = tall.matches ? video.dataset.tall : video.dataset.wide; video.currentTime = t; }
-tall.addEventListener('change', () => { if (video.src) { const on = !video.paused; setFilm(); if (on) video.play(); } });
+tall.addEventListener('change', () => { if (video.src) { const on = !video.paused; setFilm(); if (on) video.play().catch(() => {}); } });
 if (tall.matches) video.poster = video.dataset.poster;
 if (!still && !thrifty) { setFilm(); video.play().catch(() => {}); }
 // A tap on the picture stops the film or starts it again.
-$('.hero').addEventListener('click', (e) => { if (e.target.closest('a')) return; if (!video.src) setFilm(); if (video.paused) video.play(); else video.pause(); });
+$('.hero').addEventListener('click', (e) => { if (e.target.closest('a')) return; if (!video.src) setFilm(); if (video.paused) video.play().catch(() => {}); else video.pause(); });
 // Rest while nobody is looking.
 let rest = false;
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !video.paused) { video.pause(); rest = true; } else if (e.isIntersecting && rest) { rest = false; video.play().catch(() => {}); } }).observe(video);

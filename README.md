@@ -5,7 +5,7 @@ The page that says what Kota is and leads to the app, in English and Macedonian.
 - `build.mjs` holds the texts and the page template. `node build.mjs` writes `site/`, which is what gets published.
 - To add a language: add it to `LANGS` and `TEXT` in `build.mjs`, and add app screens for it in `site/img/`.
 - Kilimanjaro is the app's own satellite view, with the forecast for noon on 2026-12-26 in Moshi and on the summit. Oymyakon is two screens of the app from the same day. Both are fixed examples, not live. Satellite view: EOxCloudless, CC BY-NC-SA 4.0, so it is for non-commercial use only.
-- `errors.json` holds how far off each of the 81,180 day-ahead forecasts was. `node source/errors.mjs <app folder>` counts them again from the public archives; change the dates in it to extend the period.
+- `errors.json` holds how far off each of the 73,800 day-ahead forecasts was. `node source/errors.mjs <app folder>` counts them again from the public archives; change the dates in it to extend the period.
 
 ## The film
 

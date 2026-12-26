@@ -46,6 +46,9 @@ header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-i
 .glass span { text-shadow: 0 1px 3px #0006; }
 .glass:hover { background-color: #ffffff24; }
 .glass:active { transform: scale(.98); }
+/* Only there for people who move through the page with the keyboard. */
+.stop { position: absolute; z-index: 4; left: 50%; top: 20px; translate: -50%; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.stop:not(:focus-visible) { clip-path: inset(50%); pointer-events: none; }
 .down { position: absolute; z-index: 2; right: max(24px, calc((100vw - 1440px) / 2 + 40px)); bottom: clamp(32px, 7svh, 72px); display: grid; place-items: center; width: 48px; height: 56px; }
 .down svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s var(--ease); }
 .down:hover svg { translate: 0 4px; }

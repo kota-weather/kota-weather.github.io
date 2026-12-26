@@ -1,5 +1,5 @@
 // Guardrail: blocks secrets and personal information before they reach a public repository.
-// Usage: node scripts/check-no-secrets.mjs [--staged]
+// Usage: node check-no-secrets.mjs [--staged]
 //   default  scans every file tracked by git
 //   --staged scans only files staged for the next commit (used by the pre-commit hook)
 // Private words (your name, email, school...) go in `.guardrails.local`, one per line.
