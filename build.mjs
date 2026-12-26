@@ -96,7 +96,7 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${HOME}
 <section class="hero">
 <video muted loop playsinline preload="none" poster="${up}film/poster.webp" aria-label="${t.film}" data-wide="${up}film/wide.mp4" data-tall="${up}film/tall.mp4" data-poster="${up}film/poster-tall.webp"></video>
 <button class="stop" type="button">${t.stop}</button>
-<div class="lead"><h1>${t.h1}</h1><p>${t.lead}</p><div class="go"><a class="glass" href="${APP}"><span>${t.open}</span></a><a href="#phone">${t.get}</a></div></div>
+<div class="lead"><h1>${t.h1}</h1><p>${t.lead}</p><div class="go"><a class="glass" href="${APP}${lang === 'en' ? '' : `?lang=${lang}`}"><span>${t.open}</span></a><a href="#phone">${t.get}</a></div></div>
 <a class="down" href="#place" aria-label="${t.down}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 <section class="place" id="place"><div class="say"><h2>${t.ch}</h2><p>${t.cp}</p></div>
