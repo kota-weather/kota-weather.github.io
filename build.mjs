@@ -1,6 +1,6 @@
 // Writes site/index.html and site/mk/index.html from one template. Run: node build.mjs
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-const APP = 'https://kota-weather.github.io/app/';
+const HOME = 'https://kota-weather.github.io/', APP = `${HOME}app/`;
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 // Moshi and Kilimanjaro, 26 December 2026 at 12:00 there: the median of ten models from Open-Meteo, 27.2° at 848 m and −4.8° at 5,895 m.
 // Oymyakon, the same day at about 18:00 there: the app showed −48°, the models −52° to −38°.
@@ -28,7 +28,7 @@ const TEXT = {
     dots: 'Every dot is 20 forecasts, placed by how far off they were. {p}% landed within 2° of what the station measured.', axis: ['Too cold', 'Exactly right', 'Too warm'], k: ['forecasts checked', 'days compared', 'weather stations', 'Kota’s average miss, a day ahead'], miss: 'We publish the miss too, so you can watch whether it gets smaller.', upto: 'Up to 21 December 2026; the few that were more than 8° off are not drawn. The stations are in and around North Macedonia.', scores: 'See all the results',
     ph: 'On your phone, without an app store', pp: 'It opens from your home screen like any other app. Without a connection, places you saved or opened recently still show their last forecast.',
     ios: ['Open Kota in Safari', 'Tap Share', 'Choose “Add to Home Screen”'], and: ['Open Kota in Chrome', 'Open the menu with three dots', 'Choose “Install app” or “Add to Home screen”'],
-    f1: 'Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.', f2: 'This page uses no cookies.',
+    f1: 'Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.', privacy: 'Privacy', f2: 'Visits to this page are counted by GoatCounter: the country, the kind of browser and device, and the site you came from. It uses no cookies and does not store your IP address. Browsers that ask not to be tracked are not counted. GitHub hosts the page and, like any host, sees your IP address.', f3: 'What the app itself sends is explained in the app, under Settings, Privacy and licences.',
     report: 'Report a problem', code: 'Source code', credits: 'All licences',
     data: 'Weather data by {om}, {cc}; values here are the middle of the models Kota asks. Station measurements: NOAA GHCNh. Satellite view: {eox} by {eoxco} (contains modified Copernicus Sentinel data 2024), {nc}. Terrain: Mapzen terrain tiles. The film is real footage from {px} and {mix}.',
   },
@@ -49,7 +49,7 @@ const TEXT = {
     dots: 'Секоја точка е 20 прогнози, поставена според тоа колку погрешиле. {p}% отстапувале најмногу 2° од она што станицата го измерила.', axis: ['Премногу студено', 'Точно', 'Премногу топло'], k: ['проверени прогнози', 'споредени денови', 'метеоролошки станици', 'просечно отстапување на Kota, еден ден однапред'], miss: 'Го објавуваме и отстапувањето, за да можете да следите дали се намалува.', upto: 'Заклучно со 21 декември 2026; малкуте со отстапување над 8° не се нацртани. Станиците се во Македонија и околината.', scores: 'Сите резултати',
     ph: 'На телефон, без продавница за апликации', pp: 'Се отвора од почетниот екран како секоја друга апликација. Без интернет, зачуваните и неодамна отворените места сè уште ја прикажуваат последната прогноза.',
     ios: ['Отворете ја Kota во Safari', 'Допрете „Share“', 'Изберете „Add to Home Screen“'], and: ['Отворете ја Kota во Chrome', 'Отворете го менито со три точки', 'Изберете „Инсталирај апликација“ или „Додај на почетен екран“'],
-    f1: 'Kota е бесплатна, без сметка и без реклами. Помага при планирање и не е официјално предупредување. Пред да одите на планина, проверете ги и официјалните предупредувања.', f2: 'Оваа страница не користи колачиња.',
+    f1: 'Kota е бесплатна, без сметка и без реклами. Помага при планирање и не е официјално предупредување. Пред да одите на планина, проверете ги и официјалните предупредувања.', privacy: 'Приватност', f2: 'Посетите на оваа страница ги брои GoatCounter: земјата, видот на прелистувачот и уредот, и страницата од која доаѓате. Не користи колачиња и не ја чува вашата IP-адреса. Прелистувачите што бараат да не бидат следени не се бројат. Страницата е на GitHub, кој како секој сервер ја гледа вашата IP-адреса.', f3: 'Што испраќа самата апликација е објаснето во неа, во Поставки, Приватност и лиценци.',
     report: 'Пријави проблем', code: 'Изворен код', credits: 'Сите лиценци',
     data: 'Податоци за времето: {om}, {cc}; вредностите тука се средината од моделите што ги прашува Kota. Мерења од станици: NOAA GHCNh. Сателитски приказ: {eox} од {eoxco} (содржи изменети податоци од Copernicus Sentinel 2024), {nc}. Терен: Mapzen terrain tiles. Филмот е од вистински снимки, {px} и {mix}.',
   },
@@ -59,7 +59,7 @@ const LINKS = { om: link('https://open-meteo.com/', 'Open-Meteo.com'), cc: link(
 const list = (items) => `<ol>${items.map((i) => `<li>${i}</li>`).join('')}</ol>`;
 const num = (n, lang) => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'mk' ? '.' : ',');
 function page(lang) {
-  const t = TEXT[lang], up = lang === 'en' ? '' : '../';
+  const t = TEXT[lang], up = lang === 'en' ? '' : '../', here = HOME + (lang === 'en' ? '' : `${lang}/`);
   const menu = `<details class="langs"><summary>${t.langs}</summary><ul>${LANGS.map(([l, name, dir]) => `<li><a href="${up}${dir || './'}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
   const shot = (name, i) => `<img src="${up}img/${name}-${lang}.webp" width="780" height="1688" loading="lazy" alt="${t.alt[i]}">`;
   const spot = (c, name, high, temp) => `<p class="spot ${c}">${PIN}<b>${temp}</b><span>${name}</span><span>${high}</span></p>`;
@@ -67,13 +67,26 @@ function page(lang) {
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t.title}</title>
 <meta name="description" content="${t.about}">
 <meta name="theme-color" content="#0f161b">
-<link rel="icon" href="${up}icon.svg">
-${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${up}${dir || './'}">`).join('\n')}
+<link rel="icon" href="${up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}icon-192.png">
+<link rel="canonical" href="${here}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kota">
+<meta property="og:url" content="${here}">
+<meta property="og:title" content="${t.h1}">
+<meta property="og:description" content="${t.lead}">
+<meta property="og:image" content="${HOME}img/share-${lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${lang === 'mk' ? 'mk_MK' : 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${HOME}${dir}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${HOME}">
 <link rel="stylesheet" href="${up}style.css">
 </head>
 <body>
@@ -94,7 +107,7 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${up}${
 <ul><li><b>${CHECKS.days}</b>${t.k[1]}</li><li><b>${CHECKS.stations}</b>${t.k[2]}</li><li><b>${lang === 'mk' ? '1,7' : '1.7'}°</b>${t.k[3]}</li></ul><p class="small">${t.miss} ${t.upto} ${link('https://github.com/kota-weather/app/tree/scores', t.scores)}</p></section>
 <section class="phone" id="phone"><div class="say"><h2>${t.ph}</h2><p>${t.pp}</p></div><div class="steps"><div><h3>iPhone</h3>${list(t.ios)}</div><div><h3>Android</h3>${list(t.and)}</div></div></section>
 </main>
-<footer><div><p>${t.f1}</p><p>${t.f2}</p></div><div><p>${t.data.replace(/\{(\w+)\}/g, (_, k) => LINKS[k])}</p><ul><li>${link('https://tally.so/r/Eq0e62', t.report)}</li><li>${link('https://github.com/kota-weather/app', t.code)}</li><li>${link(`${APP}licences.txt`, t.credits)}</li></ul></div></footer>
+<footer><div><p>${t.f1}</p><h2>${t.privacy}</h2><p>${t.f2}</p><p>${t.f3}</p></div><div><p>${t.data.replace(/\{(\w+)\}/g, (_, k) => LINKS[k])}</p><ul><li>${link('https://tally.so/r/Eq0e62', t.report)}</li><li>${link('https://github.com/kota-weather/app', t.code)}</li><li>${link(`${APP}licences.txt`, t.credits)}</li></ul></div></footer>
 <script type="application/json" id="data">${JSON.stringify({ first: ERRORS.first, step: ERRORS.step, bins: ERRORS.bins })}</script>
 <script src="${up}page.js"></script>
 </body>
@@ -103,4 +116,6 @@ ${LANGS.map(([l, , dir]) => `<link rel="alternate" hreflang="${l}" href="${up}${
 }
 mkdirSync(new URL('site/mk/', import.meta.url), { recursive: true });
 for (const lang of ['en', 'mk']) writeFileSync(new URL(lang === 'en' ? 'site/index.html' : 'site/mk/index.html', import.meta.url), page(lang));
+writeFileSync(new URL('site/robots.txt', import.meta.url), `User-agent: *\nAllow: /\n\nSitemap: ${HOME}sitemap.xml\n`);
+writeFileSync(new URL('site/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(([, , dir]) => `  <url><loc>${HOME}${dir}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log('written');

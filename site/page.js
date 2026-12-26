@@ -49,3 +49,11 @@ if (!still) new IntersectionObserver(([e], o) => {
 const langs = $('.langs');
 addEventListener('click', (e) => { if (!langs.contains(e.target)) langs.open = false; });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.open) { langs.open = false; langs.querySelector('summary').focus(); } });
+
+// Counts the visit with GoatCounter: no cookies, no script of theirs, only the site someone came from. The same rules as in the app.
+if (location.hostname === 'kota-weather.github.io' && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  const q = new URLSearchParams({ p: document.documentElement.lang === 'en' ? '/' : `/${document.documentElement.lang}/`, rnd: Math.random().toString(36).slice(2, 8) });
+  const from = URL.canParse?.(document.referrer) ? new URL(document.referrer).origin : '';
+  if (/^https?:/.test(from) && from !== location.origin) q.set('r', from);
+  fetch(`https://kota-weather.goatcounter.com/count?${q}`, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+}

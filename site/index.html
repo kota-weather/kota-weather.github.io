@@ -2,14 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self'; connect-src https://kota-weather.goatcounter.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kota: weather for any place on Earth</title>
 <meta name="description" content="Tap any place on Earth, from your street to a summit, and see what the weather models agree on. Free, no account, no ads.">
 <meta name="theme-color" content="#0f161b">
-<link rel="icon" href="icon.svg">
-<link rel="alternate" hreflang="en" href="./">
-<link rel="alternate" hreflang="mk" href="mk/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://kota-weather.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kota">
+<meta property="og:url" content="https://kota-weather.github.io/">
+<meta property="og:title" content="No blind ground">
+<meta property="og:description" content="Tap any place on Earth, from your street to a summit, and see what the weather models agree on.">
+<meta property="og:image" content="https://kota-weather.github.io/img/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://kota-weather.github.io/">
+<link rel="alternate" hreflang="mk" href="https://kota-weather.github.io/mk/">
+<link rel="alternate" hreflang="x-default" href="https://kota-weather.github.io/">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +43,7 @@
 <ul><li><b>87</b>days compared</li><li><b>8</b>weather stations</li><li><b>1.7°</b>Kota’s average miss, a day ahead</li></ul><p class="small">We publish the miss too, so you can watch whether it gets smaller. Up to 21 December 2026; the few that were more than 8° off are not drawn. The stations are in and around North Macedonia. <a href="https://github.com/kota-weather/app/tree/scores">See all the results</a></p></section>
 <section class="phone" id="phone"><div class="say"><h2>On your phone, without an app store</h2><p>It opens from your home screen like any other app. Without a connection, places you saved or opened recently still show their last forecast.</p></div><div class="steps"><div><h3>iPhone</h3><ol><li>Open Kota in Safari</li><li>Tap Share</li><li>Choose “Add to Home Screen”</li></ol></div><div><h3>Android</h3><ol><li>Open Kota in Chrome</li><li>Open the menu with three dots</li><li>Choose “Install app” or “Add to Home screen”</li></ol></div></div></section>
 </main>
-<footer><div><p>Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.</p><p>This page uses no cookies.</p></div><div><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; values here are the middle of the models Kota asks. Station measurements: NOAA GHCNh. Satellite view: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Terrain: Mapzen terrain tiles. The film is real footage from <a href="https://www.pexels.com/">Pexels</a> and <a href="https://mixkit.co/">Mixkit</a>.</p><ul><li><a href="https://tally.so/r/Eq0e62">Report a problem</a></li><li><a href="https://github.com/kota-weather/app">Source code</a></li><li><a href="https://kota-weather.github.io/app/licences.txt">All licences</a></li></ul></div></footer>
+<footer><div><p>Kota is free, with no account and no ads. It helps you plan and is not an official warning. Before you go into the mountains, check the official warnings too.</p><h2>Privacy</h2><p>Visits to this page are counted by GoatCounter: the country, the kind of browser and device, and the site you came from. It uses no cookies and does not store your IP address. Browsers that ask not to be tracked are not counted. GitHub hosts the page and, like any host, sees your IP address.</p><p>What the app itself sends is explained in the app, under Settings, Privacy and licences.</p></div><div><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; values here are the middle of the models Kota asks. Station measurements: NOAA GHCNh. Satellite view: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Terrain: Mapzen terrain tiles. The film is real footage from <a href="https://www.pexels.com/">Pexels</a> and <a href="https://mixkit.co/">Mixkit</a>.</p><ul><li><a href="https://tally.so/r/Eq0e62">Report a problem</a></li><li><a href="https://github.com/kota-weather/app">Source code</a></li><li><a href="https://kota-weather.github.io/app/licences.txt">All licences</a></li></ul></div></footer>
 <script type="application/json" id="data">{"first":-15,"step":0.1,"bins":[54,2,2,3,3,3,2,1,2,6,5,2,1,3,2,2,1,1,2,2,3,5,4,8,8,3,1,6,6,5,4,5,4,6,10,18,8,13,8,14,12,12,9,10,11,17,17,20,11,14,19,13,14,19,13,19,26,26,15,24,31,25,25,32,35,29,33,35,35,40,39,44,40,44,28,52,48,57,54,57,58,62,82,66,67,81,91,93,87,113,106,113,128,127,132,111,138,155,156,167,165,184,192,214,245,267,244,242,257,330,332,321,367,382,357,441,437,477,448,511,504,590,607,589,699,688,733,753,796,863,906,933,1044,1015,1067,1095,1151,1224,1278,1259,1358,1361,1356,1370,1430,1450,1506,1469,1503,1533,1530,1410,1435,1443,1455,1359,1368,1317,1354,1314,1254,1255,1108,1136,1122,1024,993,935,918,890,815,819,740,663,646,622,587,583,537,530,533,448,466,456,408,390,352,326,303,286,282,273,232,251,233,222,189,175,200,154,134,154,116,106,115,87,91,93,80,66,80,66,55,52,47,41,41,35,24,29,28,35,27,22,19,24,18,15,13,12,10,9,10,7,5,7,5,1,6,3,4,2,6,3,0,3,0,2,1,1,1,0,1,1,0,2,0,0,0,0,3,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}</script>
 <script src="page.js"></script>
 </body>

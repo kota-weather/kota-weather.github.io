@@ -1,4 +1,6 @@
 draft/
+.guardrails.local
+.env*
 source/*
 !source/errors.mjs
 !source/film/

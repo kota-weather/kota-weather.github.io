@@ -88,6 +88,7 @@ dt { font-weight: 600; } dd { margin: 0; color: var(--second); }
 .steps ol { margin-top: 12px; padding-left: 1.25em; } .steps li { padding: 4px 0 4px 4px; } .steps li::marker { color: var(--muted); }
 footer { padding-block: 56px 64px; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--second); display: grid; grid-template-columns: 5fr 7fr; gap: 24px 80px; }
 footer p + p { margin-top: 12px; }
+footer h2 { margin-top: 24px; font-size: 1.0625rem; font-weight: 600; line-height: 1.6; letter-spacing: 0; }
 footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
 footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 
