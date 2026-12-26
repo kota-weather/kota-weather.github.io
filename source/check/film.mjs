@@ -5,7 +5,8 @@ const b = await launch(9351, `${tmpdir()}/kota-film-${Date.now()}`), out = [];
 const ok = (n, v) => { out.push(v); console.log(v ? 'ok  ' : 'FAIL', n); };
 const state = "JSON.stringify((v=>({on:!v.paused,t:v.currentTime,loop:v.loop,src:v.currentSrc.split('/').pop()}))(document.querySelector('video')))";
 for (const [w, h, path] of [[375, 812, ''], [1440, 900, 'mk/']]) {
-  const p = await b.page({ w, h, mobile: w < 800 }); await p.go('http://localhost:4180/' + path); await sleep(3000);
+  const p = await b.page({ w, h, mobile: w < 800 }); await p.go('http://localhost:4180/' + path);
+  const took = await p.until("(v=>v&&!v.paused&&v.currentTime>0&&v.duration>0)(document.querySelector('video'))"); console.log(`${w} playing after ${took} ms`);
   let s = JSON.parse(await p.ev(state)); ok(`${w} starts by itself (${s.src})`, s.on && s.t > 0 && s.loop);
   await p.ev("document.querySelector('.hero').click();document.querySelector('video').click()"); await sleep(300);
   ok(`${w} a tap does not stop it`, JSON.parse(await p.ev(state)).on);
