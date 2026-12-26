@@ -1,2 +1,11 @@
 draft/
-source/
+source/*
+!source/film/
+source/film/*
+!source/film/prep.py
+!source/film/scene.py
+!source/film/join.py
+!source/film/climb.py
+!source/film/shoot.sh
+!source/film/night.sh
+!source/film/peaks.json
