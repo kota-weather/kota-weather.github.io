@@ -75,7 +75,7 @@ function page(lang) {
 <meta name="theme-color" content="#0f161b">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}icon-192.png">
-<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="manifest" href="/app/manifest.${lang === 'en' ? '' : `${lang}.`}webmanifest">
 <link rel="canonical" href="${here}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kota">
