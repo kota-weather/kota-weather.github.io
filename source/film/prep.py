@@ -70,7 +70,11 @@ if name == 'matterhorn':
     near = np.where(ok, np.nan_to_num(fine) * w + (near + off) * (1 - w), near + off)
 if name == 'denali':
     fine = mosaic(['https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/arcticdem/mosaics/v4.1/10m/49_12/49_12_10m_v4.1_dem.tif'], res, half, Resampling.cubic_spline)
-    off = np.nanmedian(fine - near); ok = np.isfinite(fine) & (np.abs(fine - near - off) < 250); print('fine cover', round(float(ok.mean()), 3), 'offset', float(off)); near = np.where(ok, np.nan_to_num(fine), near + off)
+    off = np.nanmedian(fine - near); ok = np.isfinite(fine) & (np.abs(fine - near - off) < 250); print('fine cover', round(float(ok.mean()), 3), 'offset', float(off)); far = far + off      # ArcticDEM counts from another zero level
+    c = np.where(ok, np.nan_to_num(fine) - near - off, 0); w = ok.astype(np.float32)
+    for _ in range(3):                                              # soften the edges where a gap in it was filled
+        w = (w + np.roll(w, 4, 0) + np.roll(w, -4, 0) + np.roll(w, 4, 1) + np.roll(w, -4, 1)) / 5
+    near = near + off + c * np.clip(w * 2 - 1, 0, 1)
 q = int((half - (450 if name in ('alpamayo', 'artesonraju') else half / 2)) / res)                      # look for the summit close to where the map says it is
 mid = near[q:-q, q:-q]; i = np.unravel_index(np.nanargmax(mid), mid.shape)
 top = (float((i[1] + q) * res - half), float(half - (i[0] + q) * res))

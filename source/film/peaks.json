@@ -1,7 +1,7 @@
 {
   "matterhorn": {"grid": "m3.npz", "en": "Matterhorn", "mk": "Матерхорн", "o": {"az": 46, "turn": 18, "dist": 5200, "lens": 52, "up": -900, "aim": -640, "sun": 104, "el": 4.2, "lap": 1, "drop": 12}},
-  "k2": {"grid": "k2.npz", "en": "K2", "mk": "К2", "o": {"az": 200, "turn": 14, "keys": 3, "dist": 11500, "lens": 50, "up": -1900, "aim": -1500, "sun": 130, "el": 24, "big": 1.6, "cloud": 0.35}},
-  "denali": {"grid": "denali.npz", "en": "Denali", "mk": "Денали", "o": {"az": 20, "turn": 14, "keys": 3, "dist": 13500, "lens": 48, "up": -2300, "aim": -1900, "sun": 60, "el": 28, "big": 1.0, "night": 1, "snow": 0.5}},
-  "aconcagua": {"grid": "aconcagua.npz", "en": "Aconcagua", "mk": "Аконкагва", "o": {"az": 150, "turn": 14, "keys": 3, "dist": 11500, "lens": 50, "up": -1500, "aim": -1450, "sun": 108, "el": 5, "big": 1.3, "snow": 0.2}},
-  "korab": {"grid": "korab.npz", "en": "Korab", "mk": "Кораб", "o": {"az": 310, "turn": 14, "keys": 3, "dist": 5200, "lens": 50, "up": -250, "aim": -420, "sun": 235, "el": 9, "big": 1.5, "snow": -3.2}}
+  "k2": {"grid": "k2.npz", "en": "K2", "mk": "К2", "o": {"az": 200, "turn": 14, "keys": 3, "step": 2, "dist": 11500, "lens": 50, "up": -1900, "aim": -1500, "sun": 130, "el": 24, "big": 1.6, "cloud": 0.35}},
+  "denali": {"grid": "denali2.npz", "en": "Denali", "mk": "Денали", "o": {"az": 190, "turn": 14, "keys": 3, "step": 2, "dist": 13000, "lens": 52, "up": -1300, "aim": -1600, "sun": 250, "el": 30, "big": 0.5, "night": 1, "snow": 0.2}},
+  "aconcagua": {"grid": "aconcagua.npz", "en": "Aconcagua", "mk": "Аконкагва", "o": {"az": 150, "turn": 14, "keys": 3, "step": 2, "dist": 11500, "lens": 50, "up": -1500, "aim": -1450, "sun": 108, "el": 5, "big": 1.3, "snow": 0.2}},
+  "korab": {"grid": "korab.npz", "en": "Korab", "mk": "Кораб", "o": {"az": 300, "turn": 14, "keys": 3, "step": 2, "dist": 6000, "lens": 52, "up": -350, "aim": -480, "sun": 225, "el": 10, "big": 1.0, "snow": -2.4}}
 }

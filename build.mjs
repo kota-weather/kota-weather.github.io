@@ -15,7 +15,7 @@ const TEXT = {
     title: 'Kota: weather for any place on Earth', about: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on. Free, no account, no ads.',
     langs: 'Languages', h1: 'Go where the forecast doesn’t', lead: 'Tap any place on Earth, from your street to a summit, and see what the weather models agree on.',
     open: 'Open Kota', get: 'Put it on your phone', pause: 'Pause the film', play: 'Play the film', film: 'Mountains, a rainforest, a desert, a forest, a village and the sea',
-    ch: 'Same hour, 16 degrees apart', cp: 'Zermatt sits below the Matterhorn. At noon on 26 December it is 8° in the village and −8° at the top. Kota reads the height of the exact spot you tap, so you get the weather where you are going, not where the nearest town is.',
+    ch: 'Same hour, 16 degrees apart', cp: 'Zermatt sits below the Matterhorn. At noon on 26 December it is 8° in the village and −8° at the top. Kota reads the height of the exact spot you tap, so you get the weather where you are going, not where the nearest town is.',
     slide: 'Move along the climb', stop: '{h} m', gust: 'gusts {g} km/h', agree: '{a} of {n} models agree', from: 'Zermatt', to: 'Matterhorn', hut: 'Hörnli hut',
     eh: 'Everything you check before you go, in one place', groups: [
       ['Right now', 'Temperature and what it feels like, wind and gusts, cloud, humidity, pressure, visibility, UV'],
@@ -36,7 +36,7 @@ const TEXT = {
     title: 'Kota: времето за секое место на Земјата', about: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели. Бесплатно, без сметка и без реклами.',
     langs: 'Јазици', h1: 'Одете каде што прогнозата не стигнува', lead: 'Допрете кое било место на Земјата, од вашата улица до врв на планина, и видете во што се согласуваат прогностичките модели.',
     open: 'Отвори ја Kota', get: 'Стави ја на телефон', pause: 'Паузирај го филмот', play: 'Пушти го филмот', film: 'Планини, дождовна шума, пустина, шума, село и море',
-    ch: 'Ист час, 16 степени разлика', cp: 'Цермат е во подножјето на Матерхорн. На 26 декември напладне во селото е 8°, а на врвот −8°. Kota ја зема височината токму на точката што ќе ја допрете, па го гледате времето таму каде што одите, а не во најблискиот град.',
+    ch: 'Ист час, 16 степени разлика', cp: 'Цермат е во подножјето на Матерхорн. На 26 декември напладне во селото е 8°, а на врвот −8°. Kota ја зема височината токму на точката што ќе ја допрете, па го гледате времето таму каде што одите, а не во најблискиот град.',
     slide: 'Движете се по искачувањето', stop: '{h} м', gust: 'удари {g} км/ч', agree: 'се согласуваат {a} од {n} модели', from: 'Цермат', to: 'Матерхорн', hut: 'Хернли',
     eh: 'Сè што проверувате пред да тргнете, на едно место', groups: [
       ['Во моментов', 'Температура и каква се чувствува, ветер и удари, облачност, влажност, притисок, видливост, УВ-индекс'],
@@ -68,11 +68,11 @@ function climb(t) {
   // Height lines every 100 m, cut to the shape of the ground and bent a little like a map's.
   const lines = []; for (let m = LOW + 100; m < 4478; m += 100) { const y = py(m), b = 5 + ((m / 100) % 7); lines.push(`<path${m % 500 ? '' : ' class="full"'} d="M0 ${y + b}Q${W * 0.3} ${y - b} ${W * 0.55} ${y + b * 0.6}T${W} ${y}"/>`); }
   const marks = [2000, 3000, 4000].map((m) => `<text x="${W}" y="${py(m) - 6}" text-anchor="end">${t.stop.replace('{h}', m)}</text>`).join('');
-  return `<svg class="ground" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.from}, 1618 m, ${deg(CLIMB.stops[0][2])}. ${t.to}, 4478 m, ${deg(CLIMB.stops.at(-1)[2])}."><defs><clipPath id="g"><path d="${area}"/></clipPath></defs><path class="fill" d="${area}"/><g class="lines" clip-path="url(#g)">${lines.join('')}</g><path class="edge" pathLength="1" d="${d}"/>${marks}</svg>`;
+  return `<svg class="ground" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.from}, 1618 m, ${deg(CLIMB.stops[0][2])}. ${t.to}, 4478 m, ${deg(CLIMB.stops.at(-1)[2])}."><defs><clipPath id="g"><path d="${area}"/></clipPath><linearGradient id="f"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="m"><rect width="${W}" height="${H}" fill="url(#f)"/></mask></defs><g mask="url(#m)"><path class="fill" d="${area}"/><g class="lines" clip-path="url(#g)">${lines.join('')}</g></g><path class="edge" pathLength="1" d="${d}"/>${marks}</svg>`;
 }
 function page(lang) {
   const t = TEXT[lang], up = lang === 'en' ? '' : '../', cut = (s) => (lang === 'mk' ? s.replace('.', ',') : s);
-  const stops = CLIMB.stops.map(([k, m, v, a, n, g]) => ({ x: (px(k) / W) * 100, y: (py(m) / H) * 100, t: cut(`${v.toFixed(1)}°`.replace('-', '−')), h: t.stop.replace('{h}', num(m, lang)), g: t.gust.replace('{g}', g), a: t.agree.replace('{a}', a).replace('{n}', n) }));
+  const stops = CLIMB.stops.map(([k, m, v, a, n, g]) => ({ x: (px(k) / W) * 100, y: (py(m) / H) * 100, t: cut(`${v.toFixed(1)}°`.replace('-', '−')), h: t.stop.replace('{h}', m), g: t.gust.replace('{g}', g), a: t.agree.replace('{a}', a).replace('{n}', n) }));
   const menu = `<details class="langs"><summary>${t.langs}</summary><ul>${LANGS.map(([l, name, dir]) => `<li><a href="${up}${dir || './'}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a></li>`).join('')}</ul></details>`;
   const shot = (name, i) => `<img src="${up}img/${name}-${lang}.webp" width="1170" height="2532" loading="lazy" alt="${t.alt[i]}">`;
   const data = JSON.stringify({ film: FILM.map((s) => [s[0], s[1], lang === 'mk' ? s[3] : s[2], s[4], s[5]]), stops, pause: t.pause, play: t.play }).replace(/</g, '\\u003c');

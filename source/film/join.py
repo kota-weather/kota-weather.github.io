@@ -21,6 +21,7 @@ def make(out, tall, crf):
     loop = shots + shots[:1]; args = [a for s in loop for a in s[0]]; g = []
     for i, (_, x, grade) in enumerate(loop):
         frame = f"crop=608:1080:x='min(max(iw*{x}-304,0),iw-608)':y=0,scale=720:1280:flags=lanczos" if tall else 'null'
+        frame = 'scale=1920:1080:flags=lanczos,' + frame
         g.append(f"[{i}:v]format=yuv420p,{frame}{',' + grade if grade else ''},setsar=1,fps={FPS},settb=1/{FPS},setpts=N[v{i}]")
     last = 'v0'
     for i in range(1, len(loop)): g.append(f'[{last}][v{i}]xfade=transition=fade:duration={FADE}:offset={i * step:.4f}[x{i}]'); last = f'x{i}'
