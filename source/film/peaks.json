@@ -3,5 +3,5 @@
   "k2": {"grid": "k2.npz", "en": "K2", "mk": "К2", "o": {"az": 200, "turn": 14, "keys": 3, "step": 2, "dist": 11500, "lens": 50, "up": -1900, "aim": -1500, "sun": 130, "el": 24, "big": 1.6, "cloud": 0.35}},
   "denali": {"grid": "denali2.npz", "en": "Denali", "mk": "Денали", "o": {"az": 190, "turn": 14, "keys": 3, "step": 2, "dist": 13000, "lens": 52, "up": -1300, "aim": -1600, "sun": 250, "el": 30, "big": 0.5, "night": 1, "snow": 0.2}},
   "aconcagua": {"grid": "aconcagua.npz", "en": "Aconcagua", "mk": "Аконкагва", "o": {"az": 150, "turn": 14, "keys": 3, "step": 2, "dist": 11500, "lens": 50, "up": -1500, "aim": -1450, "sun": 108, "el": 5, "big": 1.3, "snow": 0.2}},
-  "korab": {"grid": "korab.npz", "en": "Korab", "mk": "Кораб", "o": {"az": 300, "turn": 14, "keys": 3, "step": 2, "dist": 6000, "lens": 52, "up": -350, "aim": -480, "sun": 225, "el": 10, "big": 1.0, "snow": -2.4}}
+  "korab": {"grid": "korab.npz", "en": "Korab", "mk": "Кораб", "o": {"az": 300, "turn": 14, "keys": 3, "step": 2, "dist": 6000, "lens": 52, "up": -350, "aim": -480, "sun": 225, "el": 10, "big": 1.0, "snow": -2.4}, "crop": [0.02, 0, 0.865]}
 }
